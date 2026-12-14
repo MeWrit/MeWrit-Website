@@ -1,30 +1,31 @@
 /* ---------------- the contact page (src/pages/contact.astro, src/scripts/contact.js) ----------------
-   Every way to reach MeWriT, at a glance. On dusk indigo (the film's third ground): the quick ways
-   (email, call, WhatsApp), the office on Google Maps with its address under it (the address opens the
-   directions), then LinkedIn and the Academy. On cream: the enquiry form. On computers the two stand
+   Every way to reach MeWriT, at a glance. On dusk indigo (the film's third ground): our email address
+   (email only, 2026-10-24), the office on Google Maps with its address under it (the address opens the
+   directions), then LinkedIn. On cream: the enquiry form. On computers the two stand
    side by side and the page is the screen, between the header's bar and the foot's: nothing to
    scroll, the map takes whatever height is left. On phones and narrow windows they stand one over the
-   other, the quick ways first. Few words, large targets. */
+   other, the email and the office first. Few words, large targets. */
 .ct{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:100svh;padding-top:var(--header-h);padding-bottom:var(--foot-gap);background:#FCF6EE}
 
 /* the ways to reach us, on dusk indigo */
 .ct-reach{display:flex;padding:clamp(24px,4.4vh,56px) clamp(24px,3.4vw,64px) clamp(20px,3.4vh,44px) clamp(20px,6vw,104px);color:#F2F5FC;
   background:radial-gradient(90% 70% at 20% 10%,rgba(75,68,123,.55),rgba(75,68,123,0) 70%),linear-gradient(160deg,#34315D 0%,#272552 55%,#1A1B3B 100%)}
-.ct-in{display:flex;flex-direction:column;width:100%;max-width:620px;container-type:inline-size}
+.ct-in{display:flex;flex-direction:column;width:100%;max-width:620px}
 .ct-kicker{margin:0 0 12px;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#F2A65A}
 .ct-title{margin:0 0 10px;font:500 clamp(2.4rem,1.3rem + 2.6vw,4.2rem)/1 var(--serif);letter-spacing:-.02em;color:#F2F5FC}
 .ct-line{margin:0 0 clamp(18px,3vh,30px);font-size:clamp(.96rem,.9rem + .16vw,1.06rem);line-height:1.5;color:rgba(214,224,246,.84)}
-.ct-ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+/* (the email address: one row the width of the column, its icon, its name, the address, and copy) */
+.ct-ways{list-style:none;margin:0;padding:0}
 .ct-ways li{position:relative;min-width:0}
-.ct-way{display:grid;align-content:start;gap:6px;height:100%;min-height:104px;padding:16px;border-radius:18px;text-decoration:none;color:#F2F5FC;
+.ct-way{display:grid;grid-template-columns:38px auto minmax(0,1fr);align-items:center;gap:0 12px;min-height:68px;padding:12px 58px 12px 14px;border-radius:18px;text-decoration:none;color:#F2F5FC;
   border:1px solid rgba(242,245,252,.13);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.08));transition:border-color .25s,background-color .25s}
 .ct-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(242,166,90,.16);color:#F2A65A}
-.ct-k{margin-top:4px;font:500 1.06rem/1.2 var(--serif)}
-.ct-v{font-size:.8rem;line-height:1.35;color:rgba(214,224,246,.8);overflow-wrap:anywhere}
+.ct-k{font:500 1.06rem/1.2 var(--serif)}
+.ct-v{justify-self:end;text-align:right;font-size:.95rem;line-height:1.35;color:rgba(214,224,246,.9);overflow-wrap:anywhere}
 @media (hover:hover){.ct-way:hover{border-color:rgba(242,166,90,.6);background-color:rgba(255,255,255,.04)}}
 .ct-way:focus-visible,.ct-addr:focus-visible,.ct-more a:focus-visible,.ct-copy:focus-visible{outline:2px solid #F2A65A;outline-offset:3px}
 /* copy to the clipboard, at a tile's corner; "Copied" for a moment after */
-.ct-copy{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:rgba(214,224,246,.8);cursor:pointer;transition:background-color .2s,color .2s}
+.ct-copy{position:absolute;top:50%;right:12px;margin-top:-16px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:rgba(214,224,246,.8);cursor:pointer;transition:background-color .2s,color .2s}
 @media (hover:hover){.ct-copy:hover{background:rgba(255,255,255,.16);color:#fff}}
 .ct-copy[data-done]::after{content:"Copied";position:absolute;right:0;bottom:calc(100% + 6px);padding:4px 8px;border-radius:6px;background:#F2A65A;color:#1A1B3B;font:600 .72rem/1 var(--sans);white-space:nowrap}
 /* the office: the map takes what height is left (on computers), the address under it opens the directions */
@@ -39,16 +40,6 @@
 .ct-more{display:flex;flex-wrap:wrap;gap:8px 22px;margin:clamp(12px,2vh,18px) 0 0}
 .ct-more a{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:rgba(214,224,246,.86);text-decoration:none}
 @media (hover:hover){.ct-more a:hover{color:#fff}}
-/* a narrower column: the tiles centred, their detail smaller, no copy (a tap is the action); very narrow,
-   their icon and name only */
-@container (max-width:520px){
-  .ct-way{min-height:88px;justify-items:center;text-align:center;padding:14px 6px 12px;gap:5px}
-  .ct-v{font-size:.7rem;letter-spacing:-.005em}
-  .ct-copy{display:none}
-}
-@container (max-width:300px){
-  .ct-v{display:none}
-}
 
 /* the enquiry form, on cream */
 .ct-write{display:grid;place-items:center;padding:clamp(24px,4.4vh,56px) clamp(20px,5vw,96px) clamp(20px,3.4vh,44px) clamp(20px,4vw,72px)}
@@ -76,6 +67,7 @@
 
 .ct-status{margin:0;font-size:.88rem;line-height:1.45;color:#45506A}
 .ct-status a{color:#1C3472;font-weight:600}
+.ct-status button{padding:0;border:0;background:none;font:inherit;font-weight:600;color:#1C3472;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ct-note{margin:12px 0 0;font-size:.78rem;color:#6B7183}
 
 /* computers with the height for it: the page exactly the screen; the form never taller than its panel,
@@ -95,7 +87,7 @@
   .ct-in{max-width:680px}
   .ct-form{max-width:720px}
 }
-/* phones and narrow windows: one over the other, the quick ways first; the map a fixed height */
+/* phones and narrow windows: one over the other, the email and the office first; the map a fixed height */
 @media (max-width:1023.98px){
   .ct{display:block}
   .ct-reach{padding:28px 20px 30px}
@@ -105,14 +97,12 @@
   .ct-write{padding:26px 16px 34px}
   .ct-form{max-width:none;padding:22px 18px;border-radius:20px}
 }
-/* phones: the quick ways as rows (icon, name, the address or number in full, copy), so nothing wraps; the
-   form's topics a tidy grid of two, the two optional fields side by side */
+/* phones: the email row a little tighter; the form's topics a tidy grid of two, the two optional fields
+   side by side */
 @media (max-width:560px){
-  .ct-ways{grid-template-columns:1fr;gap:8px}
-  .ct-way{grid-template-columns:38px auto minmax(0,1fr);align-items:center;justify-items:start;gap:0 12px;min-height:60px;padding:10px 54px 10px 12px;text-align:left}
-  .ct-k{margin:0}
-  .ct-v{display:block;justify-self:end;font-size:.86rem;text-align:right}
-  .ct-copy{display:grid;top:50%;right:10px;margin-top:-22px}
+  .ct-way{min-height:60px;padding:10px 66px 10px 12px}
+  .ct-v{font-size:.86rem}
+  .ct-copy{right:10px}
   .ct-row{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
   .ct-row.ct-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ct-pair .ct-field > span{font-size:.74rem}
@@ -125,7 +115,8 @@
 /* fingers (the user, 2026-10-21): on phones and touch screens every thing to tap is at least 44px */
 @media (max-width:1023.98px),(pointer:coarse){
   .ct-chip span{min-height:44px}
-  .ct-copy{width:44px;height:44px}
+  .ct-copy{width:44px;height:44px;margin-top:-22px}
+  .ct-way{padding-right:66px}   /* (room for the larger copy button beside the address) */
   .ct-more{gap:0 22px}
   .ct-more a{min-height:44px}
 }

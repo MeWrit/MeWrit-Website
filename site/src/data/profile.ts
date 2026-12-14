@@ -19,11 +19,11 @@ export const profile = {
   org: 'MeWriT Healthcare Consulting',
   place: 'Ahmedabad, India',
   line: 'Medical writing, training and scientific communication for pharma, biotech and CROs.',
-  phone: contact.phoneDisplay, phoneHref: contact.phoneHref, email: contact.email,
+  // (email only, no phone or WhatsApp: the user, 2026-10-24)
+  email: contact.email,
   // (her own LinkedIn, from the CV's letterhead; MeWriT's company page beside it)
   linkedin: 'https://www.linkedin.com/in/drhetalshah', linkedinMewrit: contact.linkedin,
   website: 'https://mewrit.com',
-  whatsapp: `${contact.whatsapp}&text=${encodeURIComponent('Hello Dr Hetal, I came across your card and would like to connect.')}`,
   office,
 
   // (no figures on the profile: the user, 2026-10-22, found them "very overused" across the site)
@@ -43,8 +43,6 @@ export const profile = {
   // the Leadership or home page must land on more than they left). Prose and short lists from the CV (its
   // pages beside each part). The companies she has worked for or trained, the institutions she studied or
   // trained at, and the trial the CV names stay unnamed until she approves naming them.
-  // pp. 2, 6: her name as she signs it (Hetal Amit Shah), traced under her name by the film's pen
-  signature: 'H. A. Shah',
   // pp. 1, 8, 10: who she is, in a paragraph and a half (the user, 2026-10-22: "cut the about copy to 1
   // or 1.5 para"; her path, her talks and her honours have their own sections)
   about: [

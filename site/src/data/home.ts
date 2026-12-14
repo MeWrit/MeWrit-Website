@@ -101,12 +101,7 @@ export const trainings = {
       modules: ['Lorem ipsum', 'Dolor sit amet', 'Consectetur', 'Adipiscing elit', 'Sed do eiusmod'],
       cta: { label: 'Enquire for your team', href: '/#contact', style: 'primary' } as Cta,
     },
-    {
-      tag: 'Individuals', title: 'MeWriT Academy online', warm: true,
-      meta: ['Starters & experienced', 'Certification'],
-      modules: ['Tempor incididunt', 'Ut labore', 'Et dolore'],
-      cta: { label: 'Visit the Academy', href: contact.academy, style: 'outline' } as Cta,
-    },
+    // (its card for the MeWriT Academy online went on 2026-10-28: no Academy links anywhere)
   ],
 };
 

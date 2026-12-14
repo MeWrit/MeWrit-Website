@@ -3,12 +3,12 @@
    everything filled in, saved with one tap; on Android the file downloads and opens in Contacts (no website
    can add a contact without the visitor's tap), so a short line says what to do on the device in hand.
    The question: once the reader has spent ASK_AFTER on the page with it on screen (the time people spend
-   on a web page on average), a sheet asks whether they would like to reach out (call, WhatsApp, email)
+   on a web page on average), a sheet asks whether they would like to reach out (by email)
    and whether to save her contact (yes opens the contact file). It is not asked of someone who has saved
    her contact, and not again for 30 days after a no, or after they reached out (kept in this browser).
-   Each Save contact also sends the event "nb:sign": the page's script traces her signature again with the
-   film's pen (src/pages/hetal/index.astro), and a night band showing the film's page signs it again
-   (src/scripts/band.js). */
+   Each Save contact also sends the event "nb:sign": a night band showing the film's page signs it again
+   (src/scripts/band.js). (Her profile's signature was traced again on it too, until 2026-10-29, when her
+   name, written by the pen, took the signature's place; the name is written once, as the page opens.) */
 const page = document.querySelector('.cd-page');
 if (page) {
   // the cross-industry average time on a web page: 54 s (Contentsquare, 2021 Digital Experience Benchmark,

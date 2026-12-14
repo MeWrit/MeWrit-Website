@@ -21,6 +21,8 @@ import '../styles/nav-variants.css';
 import '../styles/nav-experiments.css';
 import '../styles/theme-dark.css';
 import '../styles/buttons.css';
+// the pointer (the logo's pen) and the pen's line under selected words (the user, 2026-10-29)
+import '../styles/pen.css';
 import Intro from '../components/Intro.astro';
 import SiteLoader from '../components/SiteLoader.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -143,13 +145,14 @@ const noindex = Astro.site?.hostname !== 'mewrit.com' || Astro.url.pathname.incl
 </main>
 {foot === 'film' ? <SiteFoot /> : <SiteFooter />}
 {foot === 'film' && <SiteMenu />}
-<QuickContact float={Astro.url.pathname.includes('/archive/')} bar={foot !== 'film'} />
+<QuickContact bar={foot !== 'film'} />
 <PhoneDock />
 <CapsuleMenu />
 <NavExperiments />
 {lab && <NavLab />}
 <script>
   import '../scripts/main.js';
+  import '../scripts/pen.js';
 </script>
 </body>
 </html>

@@ -3,10 +3,10 @@
 // src/styles/site-menu.css, script src/scripts/site-menu.js). Its top is the header (the logo, Get in
 // touch, and Close where the menu button is); under it, on dusk indigo, everything is a tile a finger
 // finds at once (the user, 2026-10-21: no little links), holding the header's entries: Home; About (Who
-// we are, Why MeWriT, Leadership); the five practices, each going straight to its place in the film
-// (/#regulatory-writing ...: experience.js), and all five; the expertise (Publications, Therapeutic areas);
-// the showcase (Events and Gallery, marked Soon until their pages exist); the Academy, the width of the
-// menu; then call, WhatsApp and email.
+// we are, Why MeWriT, Leadership); Writing (regulatory writing, medical communications, scientific
+// publications), then Training and Consulting, each to its own page (the user, 2026-10-28); the expertise
+// (Publications, Therapeutic areas); the showcase (Events and Gallery, marked Soon until their pages
+// exist); then our email address (email only: the user, 2026-10-24). No Academy (2026-10-28).
 import Icon from './Icon.astro';
 import { contact } from '../data/site';
 import { practicePages } from '../data/experience';
@@ -15,9 +15,11 @@ import { CHAPTERS } from '../scripts/xp/scenes.js';
 import { href } from '../lib/url';
 import '../styles/site-menu.css';
 
-const pad = (j: number) => String(j + 1).padStart(2, '0');
-const ext = { target: '_blank', rel: 'noopener' };
 const here = Astro.url.pathname;
+// a practice's tile: its page, marked there, and as the reader comes to its part of the film (experience.js:
+// data-nav-practice, its chapter); Consulting is the AI/ML advisory page
+const practice = (j: number, label = CHAPTERS[j]) => ({ to: href(`/practices/${practicePages[j]}/`), j, label });
+const writing = [practice(0), practice(2), practice(1)], more = [practice(3), practice(4, 'Consulting')];
 ---
 <dialog class="sm" id="siteMenu" aria-label="Menu">
   <div class="sm-top">
@@ -38,12 +40,14 @@ const here = Astro.url.pathname;
       </ul>
     </div>
     <div>
-      <p class="sm-h">The practices</p>
-      <ol class="sm-tiles sm-two sm-practices">
-        {CHAPTERS.map((c, j) => <li><a class="sm-tile" href={href(`/#${practicePages[j]}`)} data-nav-practice={j}><span class="n">{pad(j)}</span><span class="t">{c}</span><b aria-hidden="true">→</b></a></li>)}
-        <li><a class="sm-tile sm-all" href={href('/#practices')}><span class="n">01 to 05</span><span class="t">All five</span><b aria-hidden="true">→</b></a></li>
-      </ol>
+      <p class="sm-h">Writing</p>
+      <ul class="sm-tiles sm-two sm-three">
+        {writing.map(p => <li><a class="sm-tile" href={p.to} data-nav-practice={p.j} aria-current={here.startsWith(p.to) ? 'page' : undefined}><span class="t">{p.label}</span><b aria-hidden="true">→</b></a></li>)}
+      </ul>
     </div>
+    <ul class="sm-tiles sm-two sm-solo">
+      {more.map(p => <li><a class="sm-tile" href={p.to} data-nav-practice={p.j} aria-current={here.startsWith(p.to) ? 'page' : undefined}><span class="t">{p.label}</span><b aria-hidden="true">→</b></a></li>)}
+    </ul>
     <div>
       <p class="sm-h">Expertise</p>
       <ul class="sm-tiles sm-two">
@@ -63,13 +67,8 @@ const here = Astro.url.pathname;
           : <span class="sm-tile sm-soon" aria-disabled="true"><span class="t">Gallery</span><em class="sm-badge">Soon</em></span>}</li>
       </ul>
     </div>
-    <ul class="sm-tiles sm-one">
-      <li><a class="sm-tile sm-academy" href={contact.academy} {...ext}><Icon name="mortarboard" size={19} stroke={1.8} /><span class="t">MeWriT Academy</span><b aria-hidden="true">↗</b></a></li>
-    </ul>
     <div class="sm-reach">
-      <a class="sm-q" href={contact.phoneHref} aria-label={`Call ${contact.phoneDisplay}`}><Icon name="phone" size={18} /><span>Call</span></a>
-      <a class="sm-q" href={contact.whatsapp} {...ext} aria-label="WhatsApp"><Icon name="whatsapp" size={19} /><span>WhatsApp</span></a>
-      <a class="sm-q" href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`}><Icon name="mail" size={18} /><span>Email</span></a>
+      <a class="sm-q" href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`}><Icon name="mail" size={18} /><span>{contact.email}</span></a>
     </div>
   </nav>
 </dialog>

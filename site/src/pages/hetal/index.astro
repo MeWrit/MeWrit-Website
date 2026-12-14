@@ -4,9 +4,10 @@
 // partner profile the user shared (2026-10-22: "i like the way this is organised"), and fuller than the
 // pages that lead here ("make this more verbose").
 // First, a strip of the film's night with its blue dust across the top: her photograph and, beside it, her
-// name, her signature traced in light by the film's pen (stroke by stroke; src/data/signature.ts), her
-// degree, role and city. Under it, on the site's cream: Save contact (her contact file) with four square
-// buttons to call, WhatsApp, email her or open her LinkedIn; her phone, email and office; Share and a QR
+// name written in light by the film's pen (stroke by stroke, in EB Garamond; src/data/name-trace.ts: the
+// user, 2026-10-29, in place of the signature), her degree, role and city. Under it, on the site's cream: Save contact (her contact file) with two square
+// buttons to email her or open her LinkedIn (email only, no phone or WhatsApp: the user, 2026-10-24); her
+// email and office; Share and a QR
 // code; and About, a paragraph and a half. Then her honours and a client's words, on the practices' dusk
 // indigo; her career; her talks and workshops (the earlier ones folded away); where she serves now and
 // her memberships; the therapeutic areas she has written in; her degrees and languages; three of her
@@ -23,7 +24,7 @@ import BackLink from '../../components/BackLink.astro';
 import NightBand from '../../components/NightBand.astro';
 import Icon from '../../components/Icon.astro';
 import { profile } from '../../data/profile';
-import { signature } from '../../data/signature';
+import { nameTrace } from '../../data/name-trace';
 import { experience } from '../../data/experience';
 import pubs from '../../data/publications.json';
 import { maps, site } from '../../data/site';
@@ -52,9 +53,12 @@ const quote = (experience.scenes.find(s => s.id === 'voices')?.quotes || []).fin
 if (!quote) throw new Error(`profile.quote: no testimonial starts "${profile.quote}"`);
 const site0 = profile.website.replace(/^https?:\/\//, '');
 const recent = profile.speaking.filter(s => !s.earlier), earlier = profile.speaking.filter(s => s.earlier);
+// her written name's width, in the heading's em (its units are the text set at 100px): set larger than the
+// heading's serif (Garamond is the lighter face), about as wide as her name stood in it
+const nameWidth = +(Number(nameTrace.viewBox.split(' ')[2]) / 100 * 1.15).toFixed(3);
 ---
 <Base title={`${profile.name}, ${profile.credentials} | ${site.name}`} description={`${profile.name}, ${profile.role}. ${profile.subtitle}. ${profile.line}`} foot="film" page="card" image={ogImage}>
-  {/* the strip of the film's night: her photograph, her name and signature, her degree, role and city */}
+  {/* the strip of the film's night: her photograph, her name written by the pen, her degree, role and city */}
   <NightBand scene="dust" size="page" class="pv-band" label={`${profile.name}'s card`}>
     <div class="pv-band-in">
       {/* (the way back: at the top of the strip on a phone, as on the other pages; under it on a computer) */}
@@ -62,22 +66,26 @@ const recent = profile.speaking.filter(s => !s.earlier), earlier = profile.speak
       <div class="pv-id">
         <figure class="pv-face"><Image src={portrait} alt={profile.name} widths={[240, 360, 480]} sizes="(min-width: 900px) 220px, 124px" loading="eager" /></figure>
         <div class="pv-who">
-          <h1 class="pv-name">{profile.name}</h1>
-          {/* her signature: its ink shown only where the pen's strokes have passed */}
-          <svg class="pv-sig" viewBox={signature.viewBox} role="img" aria-label={`Signed, ${profile.signature}`}>
+          {/* her name, written: its ink shown only where the pen's strokes have passed (a serif's stroke, data-m,
+              comes in as the stroke it finishes ends). Read out as the words */}
+          <h1 class="pv-name"><span class="sr-only">{profile.name}</span><svg class="pv-nm" viewBox={nameTrace.viewBox} style={`width:${nameWidth}em`} aria-hidden="true" focusable="false">
             <defs>
               <mask id="pv-m">
-                {signature.strokes.map(s => <path class="pv-st" d={s.d} fill="none" stroke="#fff" stroke-width={s.w} stroke-linecap="round" stroke-linejoin="round" />)}
-                <rect class="pv-all" x="-50%" y="-50%" width="200%" height="200%" fill="#fff" />
+                {nameTrace.strokes.map(s => <path class="pv-nm-st" d={s.d} fill="none" stroke="#fff" stroke-width={s.w} stroke-linecap="round" stroke-linejoin="round" data-m={'m' in s ? '' : undefined} />)}
+                <rect class="pv-nm-all" x="-50%" y="-50%" width="200%" height="200%" fill="#fff" />
               </mask>
             </defs>
-            <g class="pv-glow"><path class="pv-ink" d={signature.ink} fill-rule="evenodd" mask="url(#pv-m)" /></g>
-            <circle class="pv-front" r="4.5" cx="0" cy="0" />
-          </svg>
+            <g class="pv-nm-glow"><path class="pv-nm-ink" d={nameTrace.ink} fill-rule="evenodd" mask="url(#pv-m)" /></g>
+            <circle class="pv-nm-tip" r="3.4" cx="0" cy="0" />
+          </svg></h1>
           <script is:inline>
-            // (the ink waits for the pen where scripts run and motion is welcome; else it stands written)
+            // (the ink waits for the pen where scripts run and motion is welcome; else it stands written. If
+            // the pen has not come in 4 s, the name stands written all the same)
             (function () {
-              if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.previousElementSibling.classList.add('pv-wait');
+              if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+              var s = document.querySelector('.pv-nm');
+              s.classList.add('pv-wait');
+              setTimeout(function () { if (!s.classList.contains('pv-writing') && !s.hasAttribute('data-written')) s.classList.remove('pv-wait'); }, 4000);
             })();
           </script>
           <p class="pv-cred">{profile.credentials}</p>
@@ -96,14 +104,11 @@ const recent = profile.speaking.filter(s => !s.earlier), earlier = profile.speak
         <div class="pv-acts">
           <a class="btn btn-primary cd-save" href={vcf} data-save>Save contact</a>
           <ul class="pv-btns" aria-label="Contact">
-            <li><a href={profile.phoneHref} data-reach><Icon name="phone" size={19} stroke={1.8} />Call</a></li>
-            <li><a href={profile.whatsapp} {...ext} data-reach><Icon name="whatsapp" size={19} stroke={1.8} />WhatsApp</a></li>
             <li><a href={`mailto:${profile.email}`} data-reach><Icon name="mail" size={19} stroke={1.8} />Email</a></li>
             <li><a href={profile.linkedin} {...ext}><Icon name="linkedin" size={17} />LinkedIn</a></li>
           </ul>
         </div>
         <dl class="pv-dl">
-          <div><dt>Phone</dt><dd><a href={profile.phoneHref} data-reach>{profile.phone}</a></dd></div>
           <div><dt>Email</dt><dd><a href={`mailto:${profile.email}`} data-reach>{profile.email}</a></dd></div>
           <div><dt>Office</dt><dd><a href={maps.directions} {...ext}>{profile.office.join(', ')}</a></dd></div>
         </dl>
@@ -222,12 +227,10 @@ const recent = profile.speaking.filter(s => !s.earlier), earlier = profile.speak
 
     {/* every way to reach her */}
     <section class="cd-sec cd-reach" aria-labelledby="pv-reach-h">
-      <header class="cd-head"><p class="cd-k">Get in touch</p><h2 id="pv-reach-h">Write to her, call, or meet her in Ahmedabad</h2></header>
+      <header class="cd-head"><p class="cd-k">Get in touch</p><h2 id="pv-reach-h">Write to her, or meet her in Ahmedabad</h2></header>
       <div class="cd-reach-in">
         <ul class="cd-reach-list">
-          <li><a href={profile.phoneHref} data-reach><Icon name="phone" size={18} stroke={1.8} /><span>{profile.phone}</span></a></li>
           <li><a href={`mailto:${profile.email}`} data-reach><Icon name="mail" size={18} stroke={1.8} /><span>{profile.email}</span></a></li>
-          <li><a href={profile.whatsapp} {...ext} data-reach><Icon name="whatsapp" size={18} stroke={1.8} /><span>WhatsApp</span></a></li>
           <li><a href={profile.linkedin} {...ext}><Icon name="linkedin" size={16} /><span>linkedin.com/in/drhetalshah</span></a></li>
           <li><a href={profile.linkedinMewrit} {...ext}><Icon name="linkedin" size={16} /><span>MeWriT on LinkedIn</span></a></li>
           <li><a href={home}><Icon name="globe" size={18} stroke={1.8} /><span>{site0}</span></a></li>
@@ -257,9 +260,7 @@ const recent = profile.speaking.filter(s => !s.earlier), earlier = profile.speak
     <div class="cd-ask-q" data-step="ask">
       <h2 id="cd-ask-h" tabindex="-1" autofocus>Would you like to reach out to Dr Hetal?</h2>
       <ul class="cd-ask-reach">
-        <li><a href={profile.phoneHref} data-reach><Icon name="phone" size={19} stroke={1.8} />Call</a></li>
-        <li><a href={profile.whatsapp} {...ext} data-reach><Icon name="whatsapp" size={20} stroke={1.8} />WhatsApp</a></li>
-        <li><a href={`mailto:${profile.email}`} data-reach><Icon name="mail" size={19} stroke={1.8} />Email</a></li>
+        <li><a href={`mailto:${profile.email}`} data-reach><Icon name="mail" size={19} stroke={1.8} />{profile.email}</a></li>
       </ul>
       <p class="cd-ask-save">Do you want to save her contact to your device?</p>
       <div class="cd-ask-yn">
@@ -280,40 +281,45 @@ const recent = profile.speaking.filter(s => !s.earlier), earlier = profile.speak
   import '../../scripts/card.js';
 </script>
 <script>
-  // her signature traced by the film's pen: stroke by stroke in the order a hand writes them, the ink shown
-  // only where the pen's glowing tip has passed; slower as the pen sets down and lifts, and between strokes
-  // the tip lifts (dimmer) and moves on to the next. Once as the page opens, and again whenever someone saves
-  // her contact (card.js sends "nb:sign"). With reduced motion it stands written.
-  const svg = document.querySelector<SVGSVGElement>('.pv-sig');
+  // her name written by the film's pen (the user, 2026-10-29: in place of the signature, "in a similar
+  // fashion"): letter by letter, each letter's strokes in the order a hand writes them (src/data/name-trace.ts),
+  // the ink shown only where the pen's glowing tip has passed, warm while it is written and cooling after;
+  // slower as the pen sets down and lifts, and between strokes the tip lifts (dimmer) and moves on to the
+  // next. A serif comes in as the stroke it finishes ends; the pen does not go to it. Once, as the page
+  // opens (not again when someone saves her contact, as the signature was: the heading would blink out).
+  // With reduced motion, or without scripts, it stands written.
+  const svg = document.querySelector<SVGSVGElement>('.pv-nm');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let raf = 0;
-  function sign() {
+  function write() {
     if (!svg || reduce) return;
-    const st = [...svg.querySelectorAll<SVGPathElement>('.pv-st')];
-    const whole = svg.querySelector('.pv-all') as SVGRectElement, tip = svg.querySelector('.pv-front') as SVGCircleElement;
+    const st = [...svg.querySelectorAll<SVGPathElement>('.pv-nm-st')];
+    const whole = svg.querySelector<SVGRectElement>('.pv-nm-all'), tip = svg.querySelector<SVGCircleElement>('.pv-nm-tip');
     if (!st.length || !whole || !tip) return;
-    const len = st.map(p => p.getTotalLength());
-    cancelAnimationFrame(raf);
+    const len = st.map(p => p.getTotalLength()), minor = st.map(p => p.hasAttribute('data-m'));
     st.forEach((p, i) => { p.style.visibility = 'hidden'; p.style.strokeDasharray = `${len[i] + 1} ${len[i] + 2}`; p.style.strokeDashoffset = String(len[i] + 1); });
     whole.style.opacity = '0';
+    svg.classList.add('pv-writing');
     svg.classList.remove('pv-wait');
-    // (the pace: every stroke in 2.1 s; a lift quicker the nearer the next stroke starts)
-    const pace = len.reduce((a, b) => a + b, 0) / 2100;
+    // (the pace: the main strokes in 1.8 s, the name in about 2.8; a lift quicker the nearer the next stroke
+    // starts; a serif in .11 s)
+    const pace = st.reduce((a, _, i) => a + (minor[i] ? 0 : len[i]), 0) / 1800;
     type Seg = { i: number; t0: number; t1: number; a?: DOMPoint; b?: DOMPoint };
     const plan: Seg[] = [];
-    let t = 0;
+    let t = 0, prev = -1;
     st.forEach((p, i) => {
-      if (i) {
-        const a = st[i - 1].getPointAtLength(len[i - 1]), b = p.getPointAtLength(0);
-        const lift = 60 + Math.hypot(b.x - a.x, b.y - a.y) / (pace * 2.5);
+      if (minor[i]) { plan.push({ i, t0: t, t1: t + 110 }); return; }
+      if (prev >= 0) {
+        const a = st[prev].getPointAtLength(len[prev]), b = p.getPointAtLength(0);
+        const lift = 35 + Math.hypot(b.x - a.x, b.y - a.y) / (pace * 3);
         plan.push({ i: -1, t0: t, t1: t + lift, a, b });
         t += lift;
       }
-      const dur = Math.max(90, len[i] / pace);
+      const dur = Math.max(80, len[i] / pace);
       plan.push({ i, t0: t, t1: t + dur });
-      t += dur;
+      t += dur; prev = i;
     });
-    const T = t, FADE = 280, end = st[st.length - 1].getPointAtLength(len[len.length - 1]);
+    if (prev < 0) return;
+    const T = Math.max(...plan.map(s => s.t1)), FADE = 280, end = st[prev].getPointAtLength(len[prev]);
     const ease = (x: number) => .5 - .5 * Math.cos(Math.PI * x);
     let t0 = 0;
     const frame = (now: number) => {
@@ -329,17 +335,17 @@ const recent = profile.speaking.filter(s => !s.earlier), earlier = profile.speak
         const p = st[s.i], L = len[s.i];
         if (e >= s.t0) p.style.visibility = 'visible';
         p.style.strokeDashoffset = String((L + 1) * (1 - k));
-        if (on) { const q = p.getPointAtLength(L * k); x = q.x; y = q.y; o = 1; }
+        if (on && !minor[s.i]) { const q = p.getPointAtLength(L * k); x = q.x; y = q.y; o = 1; }
       }
-      // (written: whatever ink the strokes missed is shown, and the pen leaves)
+      // (written: whatever ink the strokes missed is shown, the pen leaves, and the glow cools)
       if (e >= T) { const f = Math.min(1, (e - T) / FADE); whole.style.opacity = String(f); o = 1 - f; }
       tip.setAttribute('cx', String(x));
       tip.setAttribute('cy', String(y));
       tip.style.opacity = String(o);
-      if (e < T + FADE) raf = requestAnimationFrame(frame);
+      if (e < T + FADE) requestAnimationFrame(frame);
+      else { svg.classList.remove('pv-writing'); svg.setAttribute('data-written', ''); }
     };
-    raf = requestAnimationFrame(frame);
+    requestAnimationFrame(frame);
   }
-  setTimeout(sign, 450);
-  document.addEventListener('nb:sign', () => sign());
+  setTimeout(write, 450);
 </script>

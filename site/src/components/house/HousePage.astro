@@ -53,12 +53,11 @@ const figures = recCh ? recCh.line.replace(/\.$/, '').split(/,\s+(?=\d)/).map(s 
 if (recCh && figures.length !== LAYOUT.boards.length) throw new Error(`house: ${figures.length} figures for ${LAYOUT.boards.length} bays`);
 const logo = href('/brand/logo-original.png');
 // the site's sections beyond the house (plan 11.21): the house is the home and the practices (the logo);
-// About and Showcase come later (shown, marked as coming, their parts those of the live site's menus); the
-// Academy is its own site
-const sections = [
+// About and Showcase come later (shown, marked as coming, their parts those of the live site's menus); no
+// Academy since 2026-10-28
+const sections: { label: string; parts?: string[]; note?: string; href?: string }[] = [
   { label: 'About', parts: ['Our leadership', 'Therapeutic areas', 'Publications'] },
   { label: 'Showcase', parts: ['Testimonials', 'Gallery', 'Events'] },
-  { label: 'Academy', note: 'Online courses', href: contact.academy },
 ];
 // the title page: its headline set in two lines as even as the words allow (the 3D page draws the same)
 const title = words[0];
@@ -203,7 +202,6 @@ const cornice = [(CARD.top - CORNICE[1]) / LAYOUT.h, (CARD.top - CORNICE[0]) / L
             </div>
             <div class="hx-foot">
               <a class="hx-cta" href={href('/#contact')}>Start a project</a>
-              <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
             </div>
           </div>
@@ -443,7 +441,6 @@ const cornice = [(CARD.top - CORNICE[1]) / LAYOUT.h, (CARD.top - CORNICE[0]) / L
         <footer class="hs-foot" data-open="false" aria-label="Contact and colophon">
           <div class="hf-bar">
             <a class="hf-brand" href="#title-page" data-go="0">MeWriT</a>
-            <span class="hf-sep hf-wide" aria-hidden="true">·</span><a class="hf-wide" href={contact.phoneHref}>{contact.phoneDisplay}</a>
             <span class="hf-sep hf-wide" aria-hidden="true">·</span><a class="hf-wide" href={`mailto:${contact.email}`}>{contact.email}</a>
             <span class="hf-sep hf-narrow" aria-hidden="true">·</span><span class="hf-narrow">Contact</span>
             <button class="hf-toggle" type="button" aria-expanded="false" aria-controls="hs-foot-panel"><span class="hf-open">Open</span><span class="hf-close">Close</span><i aria-hidden="true"></i></button>
@@ -462,16 +459,13 @@ const cornice = [(CARD.top - CORNICE[1]) / LAYOUT.h, (CARD.top - CORNICE[0]) / L
                 <h3>MeWriT</h3>
                 <ul>
                   <li><a href={href('/hetal/')}>Dr Hetal Shah</a></li>
-                  <li><a href={contact.academy} target="_blank" rel="noopener">MeWriT Academy <span aria-hidden="true">↗</span></a></li>
                   <li><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
                 </ul>
               </div>
               <div class="hf-col">
                 <h3>Write to us</h3>
                 <ul>
-                  <li><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
                   <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-                  <li><a href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a></li>
                 </ul>
                 <address>{office.map(l => <span>{l}</span>)}</address>
               </div>

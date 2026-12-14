@@ -23,13 +23,15 @@ function start() {
   const rail = [...sec.querySelectorAll('.xp-rail button')];
   const readout = sec.querySelector('.xp-readout'), note = sec.querySelector('.xp-note'), hint = sec.querySelector('.xp-hint'), callLayer = sec.querySelector('.xp-callouts');
   // where the reader is, in the menus: the header's entry for the part of the film on screen (About for
-  // who we are and why MeWriT, Practices: data-nav-key, which lists several keys on a dropdown's entry)
-  // and, in the panels and the phone menu, the item itself (Who we are, Why MeWriT; the practice:
-  // data-nav-practice), each marked aria-current="location" (styled in foot.css, site-menu.css); the
-  // clients' testimonials (voices) are part of Why MeWriT
+  // who we are and why MeWriT; Writing for its three practices, Training, Consulting for AI/ML advisory:
+  // data-nav-key, which lists several keys on a dropdown's entry) and, in the panels and the phone menu,
+  // the item itself (Who we are, Why MeWriT; the practice: data-nav-practice, its chapter), each marked
+  // aria-current="location" (styled in foot.css, site-menu.css); the clients' testimonials (voices) are part
+  // of Why MeWriT, and the five practices to choose from mark none
+  const NAV_OF_CHAPTER = ['writing', 'writing', 'writing', 'training', 'consulting'];
   const navKeys = [...document.querySelectorAll('[data-nav-key]')], navPractices = [...document.querySelectorAll('[data-nav-practice]')];
   function markNav(i) {
-    const s = SCENES[i], key = s.id === 'who' || s.id === 'why' ? s.id : s.id === 'voices' ? 'why' : s.id === 'practices' || s.chapter >= 0 ? 'practices' : '';
+    const s = SCENES[i], key = s.id === 'who' || s.id === 'why' ? s.id : s.id === 'voices' ? 'why' : s.chapter >= 0 ? NAV_OF_CHAPTER[s.chapter] : '';
     navKeys.forEach(a => {
       if (key && a.dataset.navKey.split(' ').includes(key)) a.setAttribute('aria-current', 'location');
       else if (a.getAttribute('aria-current') === 'location') a.removeAttribute('aria-current');
@@ -364,16 +366,18 @@ function start() {
   const hud = sec.querySelector('.xp-hud');
   if (hud) hud.addEventListener('focusin', () => { if (tailNow > .02) goTo(S - 1); });
 
-  // the labels pinned to the shapes
+  // the labels pinned to the shapes (the opening's, each statement's shape's own: cyc, its place in the cycle)
   const callouts = [];
-  SCENES.forEach((s, i) => (s.callouts || []).forEach(c => {
+  const addCallout = (c, i, cyc) => {
     const el = document.createElement('div');
     el.className = 'xp-co'; el.dataset.side = c.side || 'r';
     const dx = c.dx || 16, dy = c.dy || 12;   // where the label sits from its point, and the leader line between
     el.style.cssText = `--dx:${dx}px;--dy:${dy}px;--len:${Math.hypot(dx, dy).toFixed(1)}px;--ang:${(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1)}deg`;
     el.innerHTML = '<i></i><span></span>'; el.lastChild.textContent = c.label;
-    callLayer.append(el); callouts.push({ ...c, el, i, on: false });
-  }));
+    callLayer.append(el); callouts.push({ ...c, el, i, cyc, on: false });
+  };
+  SCENES.forEach((s, i) => (s.callouts || []).forEach(c => addCallout(c, i)));
+  (SCENES[OPEN].cycle || []).forEach((cy, j) => (cy.callouts || []).forEach(c => addCallout(c, OPEN, j)));
   // p turned by a about the unit axis q through the origin (world.js turn)
   const UP = [0, 1, 0];
   const turn = (p, a, q = UP) => {
@@ -444,6 +448,75 @@ function start() {
     };
   })();
 
+  // ---------- the opening's purpose, vision and mission (scenes.js open.cycle), in turn ----------
+  // Each holds the screen for its hold (seconds), the picture its shape; then the next comes in and the
+  // particles move to its shape over MORPH ms (frame()). The mouse resting on the statements, or the keyboard
+  // among them, holds the one on screen; a statement's name brings it at once; the pause button stops them
+  // until played again (with reduced motion they start stopped, and a name swaps the shape without the
+  // flight). They turn only while the opening holds the screen, written and still: a change under way when
+  // the reader scrolls on lands on the nearer of its two shapes
+  const MORPH = 2600;
+  const CYCLE = SCENES[OPEN].cycle || null;
+  const hero = (() => {
+    const box = CYCLE && articles[OPEN] ? articles[OPEN].querySelector('.xp-pvm') : null;
+    if (!box) return null;
+    const items = [...box.querySelectorAll('.xp-pvm-list > li')], names = items.map(li => li.querySelector('.xp-pvm-k')), bars = names.map(b => b.querySelector('b'));
+    const live = box.querySelector('.xp-pvm-list'), pause = box.querySelector('.xp-pvm-pause');
+    const st = { cur: 0, next: -1, t: 0, n: 0 };   // (n: how many statements have come in since the first)
+    let left = CYCLE[0].hold, stopped = !motion, hover = false, focus = false, held = null, bar = '';
+    const setStopped = v => {
+      stopped = v; box.classList.toggle('stopped', v);
+      pause.setAttribute('aria-label', v ? 'Play the statements' : 'Pause the statements');
+    };
+    // the words show j: its name marked, its rule empty
+    const mark = j => {
+      items.forEach((li, n) => li.classList.toggle('on', n === j));
+      names.forEach((b, n) => b.setAttribute('aria-pressed', n === j ? 'true' : 'false'));
+      bars.forEach(b => { b.style.transform = ''; }); bar = '';
+    };
+    const land = () => { st.cur = st.next; st.next = -1; st.t = 0; st.n++; left = CYCLE[st.cur].hold; idleScene = -1; };
+    // to j: the words at once, the shape over MORPH (at once where it keeps its shape, with reduced motion,
+    // or without the 3D); its action as it comes in starts as it lands
+    function go(j) {
+      j = (j + CYCLE.length) % CYCLE.length;
+      if (st.next >= 0) land();
+      mark(j);
+      if (j === st.cur) { left = CYCLE[j].hold; return; }
+      st.next = j; st.t = 0;
+      if (!motion || !world || CYCLE[j].form === CYCLE[st.cur].form) land();
+    }
+    setStopped(stopped);
+    names.forEach((b, j) => b.addEventListener('click', () => go(j)));
+    pause.addEventListener('click', () => setStopped(!stopped));
+    box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    box.addEventListener('pointerleave', () => { hover = false; });
+    box.addEventListener('focusin', e => { focus = e.target.matches(':focus-visible'); });
+    box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) focus = false; });
+    return {
+      st,
+      // each frame: on, whether the opening holds the screen, written and still; dt, seconds since the last frame
+      tick(on, dt) {
+        if (st.next >= 0) {
+          if (!on) { if (st.t < .5) { st.next = -1; st.t = 0; mark(st.cur); } else land(); return; }
+          st.t += dt * 1000 / MORPH;
+          if (st.t >= 1) land();
+          return;
+        }
+        const h = !on || stopped || hover || focus;
+        if (h !== held) { held = h; live.setAttribute('aria-live', h ? 'polite' : 'off'); }
+        if (h) return;
+        left -= dt;
+        if (left <= 0) { go(st.cur + 1); return; }
+        const t = `scaleX(${(1 - left / CYCLE[st.cur].hold).toFixed(3)})`;
+        if (t !== bar) { bar = t; bars[st.cur].style.transform = t; }
+      },
+      form: () => CYCLE[st.cur].form,   // (while a change is under way, the shape it leaves)
+      changing: () => st.next >= 0,
+    };
+  })();
+  // the shape a scene shows: the opening's is the statement's on screen
+  const formAt = i => (i === OPEN && hero ? hero.form() : SCENES[i].form);
+
   // ---------- the 3D world, loaded on its own ----------
   let world = null, W2 = 0, H2 = 0, CW = 0, CH = 0;   // the stage (the frame the shots are framed for), and the canvas (as tall as the screen gets)
   // the site's loader (SiteLoader.astro, Base's loader="wait") covers the page while the film gets
@@ -469,7 +542,7 @@ function start() {
   if (document.fonts) document.fonts.ready.then(sizeUp);   // the words' width, in their own fonts
   // every formation a scene takes goes up to the GPU before it is needed, one a frame, while the
   // loading screen is up (the page is drawn from the first frame): the last quarter of the counter
-  const warmQ = [...new Set([F.DUST, ...SCENES.map(s => s.form)])].filter(f => f !== SCENES[OPEN].form), WARM_N = warmQ.length;
+  const warmQ = [...new Set([F.DUST, ...SCENES.map(s => s.form), ...(CYCLE || []).map(c => c.form)])].filter(f => f !== SCENES[OPEN].form), WARM_N = warmQ.length;
   let warmReady = false;
   const warmOne = () => { const f = warmQ.shift(); try { world.warm(f); } finally { setProgress(100 - 25 * warmQ.length / WARM_N); } };
   // colour review switches: ?night=2B4A92,1C3472 &paper=F5EFE6,EFE6D8 &inkc=24304F (hex, no #)
@@ -570,6 +643,7 @@ function start() {
     const rev = revAt(k, wt >= 0 && k === warp.b ? warp.P1 : P, now);
     updateWords(now, rev);
     if (voices) voices.tick(loaderOut && m === 0 && wt < 0 && tailNow === 0 ? k : -1, dt);   // (the testimonials turn only while their scene holds the screen)
+    if (hero) hero.tick(loaderOut && k === OPEN && m === 0 && wt < 0 && tailNow === 0 && rev >= 1.1, dt);   // (and the opening's statements while it does, written)
     if (hint) hint.classList.toggle('gone', Pr > .15);
     if (topBtn && (Pr > .9) !== topOn) { topOn = Pr > .9; topBtn.classList.toggle('on', topOn); }   // (the foot's way back to the top, once past the opening)
     fills.forEach((f, j) => {
@@ -585,20 +659,26 @@ function start() {
     if (!world || !W2) return;
 
     // the shapes: which two, how far between them, how far revealed, how they turn
-    const A = SCENES[a], B = SCENES[b], same = A.form === B.form;
+    const A = SCENES[a], B = SCENES[b], fa = formAt(a), fb = formAt(b), same = fa === fb;
     // a shape that comes on screen starts as it was framed (unturned), whatever it turned the last time
-    for (let f = 0; f < inPair.length; f++) { const on = f === A.form || f === B.form ? 1 : 0; if (on && !inPair[f]) spinAcc[f] = 0; inPair[f] = on; }
-    [A.form, B.form].forEach((f, j) => { if (j && same) return; const sa = A.form === f ? A.spin || 0 : null, sb = B.form === f ? B.spin || 0 : null; spinAcc[f] += dt * motion * (sa === null ? sb : sb === null ? sa : mix(sa, sb, m)); });
+    for (let f = 0; f < inPair.length; f++) { const on = f === fa || f === fb ? 1 : 0; if (on && !inPair[f]) spinAcc[f] = 0; inPair[f] = on; }
+    [fa, fb].forEach((f, j) => { if (j && same) return; const sa = fa === f ? A.spin || 0 : null, sb = fb === f ? B.spin || 0 : null; spinAcc[f] += dt * motion * (sa === null ? sb : sb === null ? sa : mix(sa, sb, m)); });
     // a shape that turns (spin) turns slowly on its own, always the same way, about the upright or the
     // axis its scene names (axis); nothing rocks or turns with the scroll
     const spinOf = i => { const s = SCENES[i]; return spinAcc[s.form] + (s.spinFrom || 0); };
     const ia = same ? k : a, ib = same ? k : b;
-    let from = A.form, to = B.form, morph = same ? 0 : m, rf = revAt(a, P, now), rt = revAt(b, wt >= 0 ? warp.P1 : P, now), sf = spinOf(ia), stt = spinOf(ib), flow = 1.6;
-    if (same) { from = to = A.form; rf = rt = rev; }
+    let from = fa, to = fb, morph = same ? 0 : m, rf = revAt(a, P, now), rt = revAt(b, wt >= 0 ? warp.P1 : P, now), sf = spinOf(ia), stt = spinOf(ib), flow = 1.6;
+    if (same) { from = to = fa; rf = rt = rev; }
+    // the opening's statements in turn (the hero): its shape moving to the next one's, on time
+    let hs = 0;
+    if (hero && hero.changing() && a === OPEN && b === OPEN && wt < 0) {
+      const t = clamp(hero.st.t);
+      to = CYCLE[hero.st.next].form; morph = t; rf = rt = Math.max(1, rev); hs = Math.sin(Math.PI * t) * motion; flow = 1.8;
+    }
     // as the site's loader lifts, the dust gathers into the shape of the scene on screen (the opening's
-    // page, or wherever the reader came back to); under the loader it waits as dust
+    // purpose, or wherever the reader came back to); under the loader it waits as dust
     const gather = !loaderOut ? 0 : !outAt || !motion ? 1 : clamp((now - outAt - 100) / 1300);
-    if (gather < 1 && a === b && wt < 0) { from = F.DUST; to = SCENES[a].form; morph = motion ? ease(gather) : gather > .3 ? 1 : 0; rf = 1; rt = revAt(a, P, now); flow = 2.6; }
+    if (gather < 1 && a === b && wt < 0) { from = F.DUST; to = formAt(a); morph = motion ? ease(gather) : gather > .3 ? 1 : 0; rf = 1; rt = revAt(a, P, now); flow = 2.6; }
     // past the close, the tail: the globe dissolves into the dust, which stays
     if (tail > 0) { from = SCENES[S - 1].form; to = F.DUST; morph = tail; rf = rev; rt = 1; stt = 0; }
     world.setPair(from, to, F.STREAMS);
@@ -624,7 +704,7 @@ function start() {
     const bgB = te > 0 ? TAIL.bg : B.bg, glowB = te > 0 ? TAIL.glow : B.glow, lk = te > 0 ? te : kk;
     const pickOn = from === F.CHOICE && to === F.CHOICE && m === 0 && tail === 0;
     Object.assign(st8, {
-      time, motion, flow, morph, trails: Math.max(motion * (gather < 1 ? .8 * (1 - gather) : .82 * surge), speed * .72), aberr: .012 + surge * .045 + speed * .03, revealFrom: rf, revealTo: rt, spinFrom: sf, spinTo: stt,
+      time, motion, flow, morph, trails: Math.max(motion * (gather < 1 ? .8 * (1 - gather) : .82 * Math.max(surge, hs)), speed * .72), aberr: .012 + Math.max(surge, hs) * .045 + speed * .03, revealFrom: rf, revealTo: rt, spinFrom: sf, spinTo: stt,
       axisFrom: SCENES[ia].axis || UP, axisTo: SCENES[ib].axis || UP, pivotFrom: SCENES[ia].pivot || ORIGIN, pivotTo: SCENES[ib].pivot || ORIGIN,
       size: (big ? .056 : .07) * mix(A.size || 1, B.size || 1, kk) * mix(1, TAIL.size, te), gain: (big ? .52 : .78) * mix(A.gain || 1, B.gain || 1, kk) * mix(1, TAIL.gain, te),
       k: lk, bgA: A.bg, bgB, glowA: A.glow, glowB, glow: mix(A.glow[1], glowB[1], lk), glowAt: [.5 + v[7], 1 - H2 * (.5 - v[8]) / (CH || H2)], grid: mix(A.grid || 0, B.grid || 0, kk) * (1 - te),
@@ -638,7 +718,9 @@ function start() {
     });
     // the scene's small action at rest (scenes.js idle; world.js uIdle): once its shape is drawn and
     // still, after a moment, and again every few seconds; it stops the moment the scene changes
-    const IS = SCENES[k].idle;
+    // (the opening's is its statement's, as that statement comes in: none at first, as the shape has just
+    // written itself, and none while a shape changes)
+    const IS = k === OPEN && hero ? (hero.changing() || !hero.st.n ? null : CYCLE[hero.st.cur].idle) : SCENES[k].idle;
     let idleOn = 0;
     if (IDLE && motion && IS && m === 0 && wt < 0 && gather >= 1 && rev >= .99) {
       if (idleScene !== k) { idleScene = k; idleFrom = time + 1.2; }
@@ -676,9 +758,9 @@ function start() {
     const settled = m === 0 && tail === 0 && gather >= 1, placed = [];
     const clash = (q, list, mg) => list.some(o => q[0] < o[2] + mg && q[2] > o[0] - mg && q[1] < o[3] + mg && q[3] > o[1] - mg);
     callouts.forEach(c => {
-      let on = settled && c.i === k && rev >= c.min && !(small && c.phone === false);
+      let on = settled && c.i === k && rev >= c.min && !(small && c.phone === false) && (c.cyc === undefined || (!!hero && !hero.changing() && hero.st.cur === c.cyc));
       if (on || c.on) {
-        const s = SCENES[c.i], anchor = world.anchors(s.form)[c.at];
+        const s = SCENES[c.i], anchor = world.anchors(c.cyc === undefined ? s.form : CYCLE[c.cyc].form)[c.at];
         if (anchor) {
           const p = turnAbout(anchor, spinOf(c.i), s.axis, s.pivot);
           if (c.facing && !world.facing(p)) on = false;

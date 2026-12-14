@@ -124,15 +124,12 @@ html[data-theme="dark"] .dd-art[data-art="chips"] i:nth-child(1){background:rgba
   html[data-theme="dark"] .cap-cards strong{color:var(--dk-ice-hi)}
   html[data-theme="dark"] .cap-cards a > span:last-child{color:var(--dk-muted)}
   html[data-theme="dark"] .cap-quick{background:rgba(201,216,255,.1);color:var(--dk-ice)}
-  html[data-theme="dark"] .cap-wa{background:#25D366;color:#fff}
 }
 
-/* quick contact: the phone bar dark with ice text (Enquire stays orange); WhatsApp stays green */
+/* quick contact: the phone bar dark with ice text (Enquire stays orange) */
 html[data-theme="dark"] .action-bar{background:rgba(6,14,36,.94);border-top-color:var(--dk-line)}
 html[data-theme="dark"] .action-bar a{background:rgba(201,216,255,.08);color:var(--dk-ice-hi);border-color:rgba(201,216,255,.2)}
 html[data-theme="dark"] .action-bar a.go{background:var(--accent-ink);color:#fff;border-color:var(--accent-ink)}
-/* no floating WhatsApp button on a dark page: WhatsApp is in the footer and the phone bar */
-html[data-theme="dark"] .wa-float{display:none}
 
 /* the footer, in the HUD's language: a band of night under a hairline (the dust still glows
    faintly through it), the logo unchanged on its white plate, the columns headed by monospace

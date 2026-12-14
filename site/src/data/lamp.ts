@@ -29,7 +29,7 @@ export const lamp = {
       cards: [{ k: 'Journal', t: 'Accepted ✓', live: true }, { k: '✦ ICMJE checklist', t: 'Complete · writing support acknowledged', ai: true }] },
     { id: 'medical-communications', num: '05', name: 'Medical communications', headline: 'Evidence, given a voice', line: 'Position papers, consensus documents, real-world evidence and expert statements.', action: { label: 'Medical communications', href: '#medical-communications' },
       cards: [{ k: 'Consensus statement', t: 'Panel comments resolved ✓' }, { k: '✦ Evidence map', t: 'Studies graded, gaps flagged', ai: true }] },
-    { id: 'training', num: '06', name: 'Training', headline: 'Learn to write it yourself', line: 'Hands-on workshops, basic to advanced, half-day and full-day. 3,000+ professionals trained since 2008.', action: { label: 'MeWriT Academy', href: '#training' },
+    { id: 'training', num: '06', name: 'Training', headline: 'Learn to write it yourself', line: 'Hands-on workshops, basic to advanced, half-day and full-day. 3,000+ professionals trained since 2008.', action: { label: 'Training', href: '#training' },
       cards: [{ k: 'Workshop', t: 'Registrations open', live: true }, { k: 'Certificate', t: 'Issued on completion' }] },
     // its cards are in the editor on the display, which the chapter sees up close (index.astro)
     { id: 'ai-ml-advisory', num: '07', name: 'AI/ML advisory', headline: 'Expertise, in the loop', line: 'Domain expertise for AI and ML in medical writing: human-in-the-loop review of generated content.', action: { label: 'AI/ML advisory', href: '#ai-ml-advisory' } },
@@ -51,7 +51,6 @@ export const lamp = {
   // the last chapter is the footer: the office, the ways to write, the pages, the legal line
   reach: [
     { label: contact.email, href: `mailto:${contact.email}` },
-    { label: contact.phoneDisplay, href: contact.phoneHref },
   ] as { label: string; href: string; external?: boolean }[],
   office,
   pages: [

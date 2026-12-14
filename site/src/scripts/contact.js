@@ -3,13 +3,14 @@
    The form checks what it needs (a name, an email that looks like one, a message), each trouble shown
    under its field and read out, then sends: to the form service when there is one (data-endpoint,
    site.ts formEndpoint), and says so; otherwise it writes the enquiry out as an email in the visitor's
-   own mail app, and offers WhatsApp too. The copy buttons put the email address or the number on the
-   clipboard, and say "Copied" for a moment. */
+   own mail app, and offers to copy it, for a visitor whose mail is in the browser (email only, no
+   WhatsApp: the user, 2026-10-24). The copy button puts the email address on the clipboard, and says
+   "Copied" for a moment. */
 const form = document.getElementById('ctForm');
 if (form) start();
 
 function start() {
-  const status = form.querySelector('.ct-status'), endpoint = form.dataset.endpoint || '', to = form.dataset.email, wa = form.dataset.wa;
+  const status = form.querySelector('.ct-status'), endpoint = form.dataset.endpoint || '', to = form.dataset.email;
   // a practice's page sends its name along (?about=Regulatory writing): that practice comes already chosen
   const about = new URLSearchParams(location.search).get('about');
   if (about) form.querySelectorAll('input[name="about"]').forEach(i => { if (i.value === about) i.checked = true; });
@@ -63,7 +64,13 @@ function start() {
     }
     // no form service: the enquiry written out as an email in the visitor's mail app
     location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-    status.innerHTML = `Your email app should open with the enquiry written out, ready to send. Not opening? Write to <a href="mailto:${esc(to)}">${esc(to)}</a>, or <a href="${esc(wa)}&text=${encodeURIComponent(text)}" target="_blank" rel="noopener">send it on WhatsApp</a>.`;
+    status.innerHTML = `Your email app should open with the enquiry written out, ready to send. Not opening? <button type="button" data-copy-all>Copy the enquiry</button> and send it to <a href="mailto:${esc(to)}">${esc(to)}</a>.`;
+    const all = status.querySelector('[data-copy-all]');
+    all.addEventListener('click', async () => {
+      try {
+        if (await copyText(`${subject}\n\n${text}`)) status.innerHTML = `Copied. Paste it into an email to <a href="mailto:${esc(to)}">${esc(to)}</a>.`;
+      } catch (err) { /* no clipboard here: the address is beside it */ }
+    });
   });
 
   // the clipboard: the browser's own where the page is served securely, otherwise the older copy command
@@ -82,6 +89,6 @@ function start() {
       if (!(await copyText(b.dataset.copy))) return;
       b.dataset.done = '';
       setTimeout(() => { delete b.dataset.done; }, 1600);
-    } catch (err) { /* no clipboard here: the tile itself still writes or calls */ }
+    } catch (err) { /* no clipboard here: the tile itself still writes */ }
   }));
 }

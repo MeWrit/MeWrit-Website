@@ -122,7 +122,8 @@ html[data-page="profile"] main{padding-bottom:var(--foot-gap)}
    site-loader.js), its words in line with the film's (the same gutter). Light, not glaring white (the
    user, 2026-10-17) and not dark either: the logo sits on it as it is, with no plate of its own (a light
    patch on a dark bar looked stuck on). The logo at the left; at the right, one cluster: the menu
-   (Practices, About, Academy) and Get in touch. It stays on screen through the film (elsewhere it slips
+   (Home, About, Writing, Training, Consulting, Expertise, Showcase) and Get in touch. It stays on screen
+   through the film (elsewhere it slips
    away on the way down), and steps up in size on larger screens. */
 /* the bar's shade: the paper's cream (2026-10-21, the user: the pale mist "just doesnt seem to work"; of
    mist, paper, porcelain, ivory and linen side by side over the night, the dusk and the day, the logo
@@ -143,18 +144,8 @@ html[data-foot="film"] .site-header.is-hidden{transform:none}
 html[data-foot="film"] .site-header .wrap,html[data-foot="film"] .site-header.is-solid .wrap{width:100%;max-width:none;height:var(--header-h);margin:0;padding:0 clamp(20px,6vw,104px);border-radius:0}
 html[data-foot="film"] .site-header .wrap::before,html[data-foot="film"] .site-header .wrap::after{display:none}
 html[data-foot="film"] .site-header .logo img,html[data-foot="film"] .site-header.is-solid .logo img{height:42px}
-/* the Academy (its own site, so it opens apart): an outlined button with a mortarboard, beside Get in touch
-   and quieter than it (the user, 2026-10-22: "academy as a second button but like not the same as get in
-   touch"); from 760px wide (on a phone it is a tile in the menu, SiteMenu.astro) */
-html[data-foot="film"] .header-academy{align-items:center;gap:8px;flex:none;min-height:46px;margin:0 10px 0 0;padding:0 15px 0 13px;border-radius:999px;
-  border:1.5px solid rgba(28,52,114,.32);background:rgba(255,255,255,.5);color:#1C3472;font:600 .95rem/1 var(--sans);text-decoration:none;white-space:nowrap;transition:border-color .2s,background-color .2s}
-html[data-foot="film"] .header-academy svg{flex:none;color:#C2651A}
-html[data-foot="film"] .header-academy .ext{font-size:.86em;color:#AC571D}
-@media (hover:hover){html[data-foot="film"] .header-academy:hover{border-color:#1C3472;background:rgba(28,52,114,.06)}}
-html[data-foot="film"] .header-academy:focus-visible{outline:2px solid #AC571D;outline-offset:3px}
-/* below 1280px (phones, tablets, small laptops: the five entries, the Academy and Get in touch need about
-   1280px in a row) the bar is the logo, the Academy (from 760px), Get in touch and the menu button, which
-   opens the tiled menu (SiteMenu.astro) */
+/* below 1280px (phones, tablets, small laptops: the seven entries and Get in touch need about 1280px in a
+   row) the bar is the logo, Get in touch and the menu button, which opens the tiled menu (SiteMenu.astro) */
 @media (max-width:1279.98px){
   html[data-foot="film"]{--header-h:60px}
   html[data-foot="film"] .site-header{padding-top:env(safe-area-inset-top)}
@@ -167,15 +158,12 @@ html[data-foot="film"] .header-academy:focus-visible{outline:2px solid #AC571D;o
   html[data-foot="film"] .header-cta::after{display:none}   /* (compact here: no nib, buttons.css) */
   html[data-foot="film"] .site-header .menu-btn{display:grid;place-items:center;width:48px;height:48px;margin:0;color:#13234C}
 }
-/* (tablets and small laptops: the bar a little taller, its logo and buttons a little larger, the
-   Academy's button beside Get in touch) */
+/* (tablets and small laptops: the bar a little taller, its logo and buttons a little larger) */
 @media (min-width:760px) and (max-width:1279.98px){
   html[data-foot="film"]{--header-h:68px}
   html[data-foot="film"] .site-header .wrap,html[data-foot="film"] .site-header.is-solid .wrap{padding:0 clamp(16px,4vw,40px)}
   html[data-foot="film"] .site-header .logo img,html[data-foot="film"] .site-header.is-solid .logo img{height:40px}
   html[data-foot="film"] .header-cta{min-height:46px;padding:0 20px;font-size:.95rem}
-  html[data-foot="film"] .header-academy{display:inline-flex;margin-left:auto;margin-right:0}
-  html[data-foot="film"] .header-academy + .header-cta{margin-left:0}
 }
 @media (max-width:379.98px){
   html[data-foot="film"] .site-header .logo img,html[data-foot="film"] .site-header.is-solid .logo img{height:30px}
@@ -192,7 +180,6 @@ html[data-foot="film"] .header-academy:focus-visible{outline:2px solid #AC571D;o
   html[data-foot="film"] .header-cta .cta-s{display:inline}
 }
 @media (min-width:1280px){
-  html[data-foot="film"] .header-academy{display:inline-flex}
   html[data-foot="film"] .nav-desktop > ul > li > :is(a,button){text-shadow:none}
   /* one orange line under the menu (the user, 2026-10-21): under the entry for where the reader is (a part
      of the film, experience.js; or a page of its own), gliding to the entry pointed at and back, and from
@@ -205,8 +192,9 @@ html[data-foot="film"] .header-academy:focus-visible{outline:2px solid #AC571D;o
   html[data-foot="film"] .nav-line.jump{transition:opacity .3s ease}
   html[data-foot="film"] .nav-desktop > ul > li > :is(a,button){position:relative}
   html[data-foot="film"]:not(.js) .nav-desktop > ul > li > [aria-current]::before{content:"";position:absolute;left:16px;right:16px;top:50%;height:2px;margin-top:15px;border-radius:2px;background:#E07A1F}
-  /* Practices leads to the five practices; its panel opens on the pointer (a chevron says so), and goes
-     once a practice in it is chosen (dd-off, site-nav.js) */
+  /* an entry with a place of its own and a panel too (none now; Practices was one until 2026-10-28) leads
+     there, its panel opening on the pointer (a chevron says so) and going once a link in it is chosen
+     (dd-off, site-nav.js) */
   html[data-foot="film"] .dd-top::after{content:"";width:7px;height:7px;margin-left:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg)}
   html[data-foot="film"] .has-dd.dd-off .dd{opacity:0;visibility:hidden;transform:translateY(-8px)}
   /* in a panel, the practice the reader is in (experience.js), or the page they are on: its rule orange */
@@ -216,8 +204,9 @@ html[data-foot="film"] .header-academy:focus-visible{outline:2px solid #AC571D;o
   html[data-foot="film"] #dd-expertise{grid-template-columns:repeat(2,minmax(0,330px));justify-content:end}
   /* Showcase's panel likewise: Events and Gallery, each marked Soon (not a link) until its page exists */
   html[data-foot="film"] #dd-showcase{grid-template-columns:repeat(2,minmax(0,330px));justify-content:end}
-  /* About's: Who we are, Why MeWriT and Leadership side by side, at the right likewise */
-  html[data-foot="film"] #dd-about{grid-template-columns:repeat(3,minmax(0,330px));justify-content:end}
+  /* About's: Who we are, Why MeWriT and Leadership side by side, at the right likewise; and Writing's three
+     practices */
+  html[data-foot="film"] :is(#dd-about,#dd-writing){grid-template-columns:repeat(3,minmax(0,330px));justify-content:end}
   html[data-foot="film"] .dd .dd-soon{display:grid;align-content:start;gap:8px;min-height:116px;padding:18px 4px 10px;border-top:1px solid rgba(242,245,252,.12);cursor:default}
   html[data-foot="film"] .dd .dd-soon strong{color:rgba(242,245,252,.74)}
   html[data-foot="film"] .dd .dd-soon > span:not(.dd-art){font-size:.88rem;line-height:1.45;color:rgba(214,224,246,.62)}
@@ -232,10 +221,10 @@ html[data-foot="film"] .header-academy:focus-visible{outline:2px solid #AC571D;o
   html[data-foot="film"] .nav-desktop .ext{margin-left:5px;font-size:.86em;color:#AC571D}
   /* Get in touch with the site's nib (buttons.css), the same size scrolled or not */
   html[data-foot="film"] .site-header .header-cta,html[data-foot="film"] .site-header.is-solid .header-cta{min-height:46px;padding:0 8px 0 20px;gap:12px}
-  /* the practices' panel: a sheet of dusk indigo dropping from under the bar, the width of the screen, in
-     the film's own colours (the frosted glass card it was, the only glass on the site, looked out of place:
-     the user, 2026-10-21). The practices numbered, in five columns. Each entry a tall target: its name,
-     its line and an arrow, a rule over it that turns orange when pointed at */
+  /* a panel: a sheet of dusk indigo dropping from under the bar, the width of the screen, in the film's own
+     colours (the frosted glass card it was, the only glass on the site, looked out of place: the user,
+     2026-10-21). Each entry a tall target: its name, its line and an arrow, a rule over it that turns
+     orange when pointed at */
   html[data-foot="film"] .dd{position:fixed;left:0;right:0;top:var(--header-h);width:auto;min-width:0;max-width:none;margin:0;
     padding:clamp(20px,3.4vh,34px) clamp(20px,6vw,104px) clamp(24px,4vh,40px);border:0;border-radius:0;
     display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(16px,2.2vw,40px);transform:translateY(-8px);
@@ -260,9 +249,6 @@ html[data-foot="film"] .header-academy:focus-visible{outline:2px solid #AC571D;o
   html[data-foot="film"] .dd a:is(:hover,:focus-visible){border-top-color:#F2A65A;background:none;box-shadow:none}
   html[data-foot="film"] .dd a:is(:hover,:focus-visible)::after{transform:translateX(5px)}
   html[data-foot="film"] .dd a:focus-visible{outline:2px solid #F2A65A;outline-offset:4px}
-  html[data-foot="film"] #dd-practices{counter-reset:dd}
-  html[data-foot="film"] #dd-practices a{counter-increment:dd}
-  html[data-foot="film"] #dd-practices a::before{content:counter(dd,decimal-leading-zero);font:600 .74rem/1 var(--sans);letter-spacing:.1em;color:#F2A65A}
 }
 /* larger screens: the bar, its logo and its words step up, so they keep their weight beside the film's
    large type (the user, 2026-10-21: "so miniscule ... in PC"). In whole px, which experience.js reads */
@@ -276,7 +262,7 @@ html[data-foot="film"] .header-academy:focus-visible{outline:2px solid #AC571D;o
   html[data-foot="film"] .site-header .logo img,html[data-foot="film"] .site-header.is-solid .logo img{height:54px}
   html[data-foot="film"] .nav-desktop > ul > li > :is(a,button){font-size:1.12rem;padding:0 18px}
 }
-/* (1280 to 1440px: the entries a little closer, so all five, the Academy and Get in touch keep one row) */
+/* (1280 to 1440px: the entries a little closer, so all seven and Get in touch keep one row) */
 @media (min-width:1280px) and (max-width:1439.98px){
   html[data-foot="film"] .nav-desktop{margin-right:12px}
   html[data-foot="film"] .nav-desktop > ul > li > :is(a,button){padding:0 11px;font-size:1rem}

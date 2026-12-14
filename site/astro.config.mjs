@@ -11,6 +11,29 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   // Astro's own toolbar (dev server only) sits at the foot of the page, where it reads as part of the design under review
   devToolbar: { enabled: false },
+  // the dev server bundles three and every add-on the site imports as it starts (dev only, the build
+  // ignores this): left to Vite's scan they were once missed (2026-10-23), and the particles' world.js
+  // then failed to load on every page until a restart
+  vite: {
+    optimizeDeps: {
+      include: [
+        'three',
+        'three/addons/postprocessing/EffectComposer.js',
+        'three/addons/postprocessing/RenderPass.js',
+        'three/addons/postprocessing/UnrealBloomPass.js',
+        'three/addons/postprocessing/OutputPass.js',
+        'three/addons/postprocessing/AfterimagePass.js',
+        'three/addons/postprocessing/ShaderPass.js',
+        // the archive's drafts
+        'three/addons/postprocessing/Pass.js',
+        'three/addons/postprocessing/GTAOPass.js',
+        'three/addons/postprocessing/SMAAPass.js',
+        'three/addons/environments/RoomEnvironment.js',
+        'three/addons/geometries/RoundedBoxGeometry.js',
+        'three/addons/utils/BufferGeometryUtils.js',
+      ],
+    },
+  },
   // the experience became the home page on 2026-10-13; the drafts before it live on in /archive/,
   // and their old addresses (links already sent out) lead there
   redirects: {

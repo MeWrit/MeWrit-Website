@@ -19,7 +19,6 @@ const ext = { target: '_blank', rel: 'noopener' };
 <footer class="sf" id="contact" data-open="false" aria-label="Contact and colophon">
   <div class="sf-bar">
     <a class="sf-brand" href={href('/')}>MeWriT</a>
-    <span class="sf-sep sf-wide" aria-hidden="true">·</span><a class="sf-wide" href={contact.phoneHref}>{contact.phoneDisplay}</a>
     <span class="sf-sep sf-wide" aria-hidden="true">·</span><a class="sf-wide" href={`mailto:${contact.email}`}>{contact.email}</a>
     <span class="sf-sep sf-narrow" aria-hidden="true">·</span><a class="sf-narrow" href={href('/contact/')}>Contact</a>
     <button class="sf-top" type="button" aria-label="Back to the top"><i aria-hidden="true"></i><span aria-hidden="true">Top</span></button>
@@ -33,8 +32,8 @@ const ext = { target: '_blank', rel: 'noopener' };
       </div>
       <div class="sf-col">
         <h3>The practices</h3>
-        {/* (each to its place in the film, as in the menus: the practices' own pages are not built yet) */}
-        <ul>{CHAPTERS.map((c, j) => <li><a href={href(`/#${practicePages[j]}`)}>{c}</a></li>)}</ul>
+        {/* (each to its own page, as in the menus: the three of Writing, Training, and Consulting's AI/ML advisory) */}
+        <ul>{CHAPTERS.map((c, j) => <li><a href={href(`/practices/${practicePages[j]}/`)}>{c}</a></li>)}</ul>
       </div>
       <div class="sf-col">
         <h3>MeWriT</h3>
@@ -42,7 +41,6 @@ const ext = { target: '_blank', rel: 'noopener' };
           <li><a href={href('/leadership/')}>Leadership</a></li>
           <li><a href={href('/publications/')}>Publications</a></li>
           <li><a href={href('/therapeutic-areas/')}>Therapeutic areas</a></li>
-          <li><a href={contact.academy} {...ext}>MeWriT Academy <span aria-hidden="true">↗</span></a></li>
           <li><a href={contact.linkedin} {...ext}>LinkedIn <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
@@ -50,9 +48,7 @@ const ext = { target: '_blank', rel: 'noopener' };
         <h3>Write to us</h3>
         <ul>
           <li><a class="sf-enquire" href={href('/contact/')}>Send an enquiry <span aria-hidden="true">→</span></a></li>
-          <li><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
           <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-          <li><a href={contact.whatsapp} {...ext}>WhatsApp <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
       <div class="sf-col sf-place">

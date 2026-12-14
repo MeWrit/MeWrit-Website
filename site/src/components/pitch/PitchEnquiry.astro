@@ -16,9 +16,7 @@ import { contact } from '../../data/site';
           <h2 id="enq-title">{enquiry.title}</h2>
           <p style="margin-top:12px">{enquiry.text}</p>
           <div class="quick">
-            <a href={contact.phoneHref}><Icon name="phone" size={22} />Call</a>
-            <a href={contact.whatsapp}><Icon name="whatsapp" size={22} />WhatsApp</a>
-            <a href={`mailto:${contact.email}`}><Icon name="mail" size={22} />Email</a>
+            <a href={`mailto:${contact.email}`}><Icon name="mail" size={22} />{contact.email}</a>
           </div>
         </div>
         <form class="form" id="enquiry" novalidate>

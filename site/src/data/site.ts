@@ -8,13 +8,12 @@ export const site = {
   themeColor: '#EEF1F7',
 };
 
+// (email only: the phone number and WhatsApp were taken off the site on the user's word, 2026-10-24; and no
+// link to the MeWriT Academy, academy.mewrit.com, anywhere: "We don't want to pursue the Academy vertical just
+// yet", 2026-10-28)
 export const contact = {
-  phoneDisplay: '+91 97277 16506',
-  phoneHref: 'tel:+919727716506',
-  whatsapp: 'https://api.whatsapp.com/send?phone=919727716506',
   email: 'hetal@mewrit.com',
   linkedin: 'https://www.linkedin.com/company/mewrit',
-  academy: 'https://academy.mewrit.com/',
 };
 
 // `art` picks the small illustration a link gets in the floating capsule's rich panels;
@@ -25,9 +24,12 @@ export type NavLink = { label: string; href: string; note?: string; art?: string
 export type NavItem = NavLink | { label: string; id: string; key?: string; href?: string; items: NavLink[] };
 
 // desktop navigation (the dropdowns show a short note under each): Home; About (who we are, why MeWriT,
-// the leadership); the five practices; the expertise behind them (publications, therapeutic areas); the
-// showcase (events and the gallery). Get in touch is the header's button, so no Contact link beside it,
-// and the Academy a second, quieter button beside it (SiteHeader.astro). The user, 2026-10-21: the old
+// the leadership); Writing (its three practices' own pages), Training and Consulting (the AI/ML advisory
+// page), each straight to its page (the user, 2026-10-28: "Remove the practices button ... Use a writing
+// button and have a drop down ... reg writing, medcoms, and scientific publications ... training, and that
+// will not have a drop down ... consulting, which will take us to the AIML advisory page"; and no Academy
+// anywhere); the expertise behind them (publications, therapeutic areas); the showcase (events and the
+// gallery). Get in touch is the header's button, so no Contact link beside it. The user, 2026-10-21: the old
 // menu was "redundant and a lot in the wrong place": Trainings repeated the Training practice, Contact the
 // button; Practices itself leads to the five practices, its panel opening on the pointer only; Leadership
 // for Dr Hetal and Dr Amit; Expertise for the publications and the therapeutic areas. 2026-10-22: a Home
@@ -43,19 +45,19 @@ export const nav: NavItem[] = [
   {
     label: 'About', id: 'dd-about', key: 'about', items: [
       { label: 'Who we are', note: 'Medical writers, therapeutic-area experts and biostatisticians', href: '/#who', key: 'who' },
-      { label: 'Why MeWriT', note: 'Scientific rigour, guideline discipline, and what clients say', href: '/#why', key: 'why' },
+      { label: 'Why MeWriT', note: 'Our values, and what clients say', href: '/#why', key: 'why' },
       { label: 'Leadership', note: 'Dr Hetal Shah and Dr Amit Shah, who lead MeWriT', href: '/leadership/', key: 'leadership' },
     ],
   },
   {
-    label: 'Practices', id: 'dd-practices', key: 'practices', href: '/#practices', items: [
-      { label: 'Regulatory writing', note: 'Clinical trial and regulatory documentation', href: '/#regulatory-writing', art: 'protocol' },
-      { label: 'Scientific publications', note: 'Manuscripts, reviews and congress materials', href: '/#scientific-publications', art: 'chart' },
-      { label: 'Medical communications', note: 'Strategic medical communications', href: '/#medical-communications', art: 'slides' },
-      { label: 'Training', note: 'Structured workshops and the MeWriT Academy', href: '/#training', art: 'person' },
-      { label: 'AI/ML advisory', note: 'Domain expertise for AI and ML in medical writing', href: '/#ai-ml-advisory', art: 'chips' },
+    label: 'Writing', id: 'dd-writing', key: 'writing', items: [
+      { label: 'Regulatory writing', note: 'Clinical trial and regulatory documentation', href: '/practices/regulatory-writing/', art: 'protocol' },
+      { label: 'Medical communications', note: 'Strategic medical communications', href: '/practices/medical-communications/', art: 'slides' },
+      { label: 'Scientific publications', note: 'Manuscripts, reviews and congress materials', href: '/practices/scientific-publications/', art: 'chart' },
     ],
   },
+  { label: 'Training', href: '/practices/training/', key: 'training' },
+  { label: 'Consulting', href: '/practices/ai-ml-advisory/', key: 'consulting' },
   {
     label: 'Expertise', id: 'dd-expertise', key: 'expertise', items: [
       { label: 'Publications', note: 'Papers, chapters, reviews and congress presentations, and the published work we supported', href: '/publications/', art: 'paper' },
@@ -96,7 +98,6 @@ export const askIndex = [
   { label: 'EC or IRB submission support', terms: 'ec irb ethics committee submission research', section: 'Research Support', href: '/#practices', need: 'Research support' },
   { label: 'Quality review of a document', terms: 'qc quality review check edit proofread', section: 'Quality Review', href: '/#practices', need: 'Something else' },
   { label: 'Training for my team', terms: 'training workshop team course classroom in-person', section: 'Trainings', href: '/#training', need: 'Training or workshop' },
-  { label: 'Online course (MeWriT Academy)', terms: 'online course academy learn certificate self-paced', section: 'MeWriT Academy', href: contact.academy, need: '' },
 ];
 export const askChips = ['CSR', 'Protocol', 'Manuscript', 'Slide deck', 'Training'];
 
@@ -114,7 +115,6 @@ export const dock = {
     { label: 'Therapeutic Areas', note: '17 areas of experience', href: '/therapeutic-areas/' },
     { label: 'Publications', note: 'Papers, chapters, acknowledgements', href: '/publications/' },
     { label: 'Gallery', note: 'Workshops and conferences', href: '#' },
-    { label: 'MeWriT Academy', note: 'Online courses', href: contact.academy },
   ],
 };
 
@@ -139,7 +139,6 @@ export const mobileNav: NavItem[] = [
   { label: 'Trainings', href: '/#training' },
   { label: 'Gallery', href: '#' },
   { label: 'Contact', href: '/contact/' },
-  { label: 'MeWriT Academy', href: contact.academy },
 ];
 
 // the office, as the deck (July 2026) gives it, one line each
@@ -157,13 +156,11 @@ export const maps = {
 // email in the visitor's own mail app instead (src/scripts/contact.js)
 export const formEndpoint = '';
 
-// the dark footer's practices column (src/components/SiteFooter.astro): the experience page's own
-// sections, and the Academy
+// the dark footer's practices column (src/components/SiteFooter.astro): the experience page's own sections
 export const footerPractices: NavLink[] = [
   { label: 'The five practices', href: '/experience/#practices' },
   { label: 'Training', href: '/experience/#trainings' },
   { label: 'Start a project', href: '/experience/#contact' },
-  { label: 'MeWriT Academy', href: contact.academy },
 ];
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [
@@ -180,13 +177,11 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       { label: 'Leadership', href: '/#founder' },
       { label: 'Publications', href: '#' },
       { label: 'Gallery', href: '#' },
-      { label: 'Academy', href: contact.academy },
     ],
   },
   {
     title: 'Contact', links: [
       { label: contact.email, href: `mailto:${contact.email}` },
-      { label: contact.phoneDisplay, href: contact.phoneHref },
       { label: 'LinkedIn', href: contact.linkedin },
     ],
   },

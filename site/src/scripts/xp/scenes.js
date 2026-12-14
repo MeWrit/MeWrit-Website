@@ -35,7 +35,7 @@
    shape, on a stronger shade). light: 1 for a scene by day (cream, the shape in navy ink; world.js
    moves between night and day through a pastel dawn as the scroll crosses from one to the other),
    none for the night. */
-import { F } from './formations.js';
+import { F, RUNGS, HELIX_AXIS } from './formations.js';
 import { YEARS } from '../../data/years';
 
 const NAVY = ['#0B1A42', '#030817'], WARM = ['#1A1838', '#050817'], DEEP = ['#08122E', '#02050F'];
@@ -50,8 +50,16 @@ export const TAIL = { bg: ['#060C22', '#030817'], glow: ['#1C3472', .22], gain: 
 
 export const SCENES = [
   {
-    // the page writes itself as the loading screen lifts (its reveal runs on time, not scroll)
-    id: 'open', form: F.PAGE, chapter: -1, idle: { mode: 'rewrite', range: [.13, .97], len: .07, every: 6.5, take: 2.6 },
+    // Dr Hetal's purpose, vision and mission (the user, 2026-10-28: "front and center", the picture to
+    // reflect them, in place of the page that wrote itself), with the one object the user chose for all
+    // three: the helix written in light. It writes itself as the loading screen lifts (its reveal runs on
+    // time, not scroll), then turns slowly about its long axis; while the opening holds the screen the
+    // statements take their turn (cycle: each one's shape, how long it holds in seconds and its action
+    // as it comes in; experience.js, the hero), and as each comes in the rungs light again, one by one.
+    // (The cycle can give a statement a shape of its own; the literal ones tried, a heart, ripples, a
+    // compass and a bridge, were rejected)
+    id: 'open', form: F.HELIX, chapter: -1, spin: .1, axis: HELIX_AXIS, box: { c: [0, 0, 0], size: [11, 7.6, 2.8] },
+    cycle: [0, 1, 2].map(j => ({ form: F.HELIX, hold: [11, 12, 15][j], idle: { mode: 'rewrite', range: RUNGS, len: RUNGS[1] - RUNGS[0], every: 0, take: 2.6 } })),
     a: [[0, .41, 27.45], [0, 0, 0], 38, .22, -.11], b: [[1.77, .97, 27.61], [0, .2, 0], 38, .22, -.1],
     bg: NAVY, glow: ['#1C3472', .55],
     readout: [['Since', '2017'], ['Experience', `${YEARS}+ years`], ['Practices', '05']],
@@ -67,7 +75,7 @@ export const SCENES = [
     bg: NAVY, glow: ['#1C3472', .5],
   },
   {
-    // why: the opening's page again, now checked and approved
+    // why: a page, written and then checked and approved
     id: 'why', form: F.PAGE, chapter: -1, idle: { mode: 'pass', range: [.13, .97], every: 9, take: 4.5 },
     a: [[-1.9, .5, 27.3], [0, 0, 0], 38, 0, 0], b: [[-.5, 1.1, 27.6], [0, .2, 0], 38, 0, 0],
     bg: NAVY, glow: ['#1C3472', .5],

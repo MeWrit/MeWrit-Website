@@ -17,7 +17,6 @@
   :root{--header-h:80px}
   body{padding-bottom:0}
   .action-bar{display:none}
-  .wa-float{display:grid;place-items:center;position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 10px 24px rgba(37,211,102,.3);z-index:30}
   .site-header.is-hidden{transform:none}
   .menu-btn{display:none}
   .logo img{height:50px}

@@ -105,7 +105,6 @@
   .comment:hover{transform:translateX(-4px);border-left-color:var(--navy-2)}
   .comment[aria-current="true"]{border-left-color:var(--accent);box-shadow:0 10px 24px rgba(20,33,61,.1);transform:translateX(-8px)}
   .comment[aria-current="true"]::before{width:20px}
-  [data-nav="comments"] .wa-float{right:284px}   /* off the review pane */
 
   /* ===== corner frame: logo and Get in touch at the top, the index and where you are at the
      foot; no bar, the middle is all content ===== */
@@ -128,7 +127,6 @@
   .here-next{display:flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--soft);color:var(--navy);font-weight:600;font-size:.86rem}
   .here-next::after{content:" \2192";white-space:pre}
   .here-next[hidden]{display:none}
-  [data-nav="corners"] .wa-float{bottom:84px}
   [data-nav="corners"] .hero-grid{padding-bottom:92px}
   [data-nav="corners"] .lab{left:150px}   /* beside the Index button, clear of its list */
 }

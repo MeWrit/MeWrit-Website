@@ -13,7 +13,7 @@ import BackLink from '../BackLink.astro';
 import NightBand from '../NightBand.astro';
 import Icon from '../Icon.astro';
 import { events, albumsOf, albumPhotos, photoOf, dateLabel, shortDate, yearOf, weekday, isComing, KIND, type EventKind } from '../../data/showcase';
-import { site, contact } from '../../data/site';
+import { site } from '../../data/site';
 import { href } from '../../lib/url';
 import '../../styles/showcase.css';
 
@@ -33,7 +33,6 @@ const marks = events.filter(e => e.start.length === 10).map(e => ({ s: e.start, 
 const poster = feature?.poster?.[0] ? photoOf('events', feature.poster[0]) : undefined;
 const mapOf = (v: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}`;
 const train = 'training@mewrit.com';
-const notifyWa = `${contact.whatsapp}&text=${encodeURIComponent('Hello MeWriT, please tell me when your next workshop is announced.')}`;
 const notifyMail = `mailto:${train}?subject=${encodeURIComponent('Please tell me about your next workshop')}`;
 const ext = { target: '_blank', rel: 'noopener' };
 ---
@@ -86,8 +85,7 @@ const ext = { target: '_blank', rel: 'noopener' };
           <p class="ev-notify-t">Hear about the next workshop</p>
           <p>We will tell you when the next one is announced.</p>
           <div class="ev-notify-row">
-            <a class="ev-q" href={notifyWa} {...ext}><Icon name="whatsapp" size={18} /><span>WhatsApp</span></a>
-            <a class="ev-q" href={notifyMail}><Icon name="mail" size={17} /><span>Email</span></a>
+            <a class="ev-q" href={notifyMail}><Icon name="mail" size={17} /><span>Email us</span></a>
           </div>
         </div>
       </aside>
@@ -107,7 +105,7 @@ const ext = { target: '_blank', rel: 'noopener' };
       <p><strong>A workshop for your team?</strong> We run them in-house, from half a day to three days, tailored to who is attending.</p>
       <div class="ev-inhouse-acts">
         <a class="btn btn-primary" href={href(`/contact/?about=${encodeURIComponent('Training')}`)}>Plan a training</a>
-        <a class="ev-acad" href={contact.academy} {...ext}>MeWriT Academy <span aria-hidden="true">↗</span></a>
+        <a class="ev-acad" href={href('/practices/training/')}>About our training <span aria-hidden="true">→</span></a>
       </div>
     </section>
 

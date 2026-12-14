@@ -38,7 +38,6 @@ export const GET: APIRoute = () => {
     `ORG:${esc(profile.org)}`,
     `TITLE:${esc(profile.title)}`,
     `ROLE:${esc(profile.subtitle)}`,
-    `TEL;TYPE=CELL,VOICE,pref:${profile.phoneHref.replace(/^tel:/, '')}`,
     `EMAIL;TYPE=INTERNET,WORK,pref:${profile.email}`,
     // (the office: profile.office's lines, in the address's parts)
     `ADR;TYPE=WORK:;;${esc('710, Santorini Square, Lane Opp. Star Bazar, Satellite')};Ahmedabad;Gujarat;380015;India`,

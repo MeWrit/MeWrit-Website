@@ -4,8 +4,9 @@
 // cream: what the practice is and who asks for it; what we write, group by group, each kind of document
 // with what it covers; for Regulatory writing, the expert review and research support beside it; the
 // standards it is written to; working with the client's team; the clients' words; related pages; and a way
-// to start. One page for each practice that has one (src/data/practices.ts: not Training, whose home is the
-// MeWriT Academy for now). Styles: src/styles/practice.css.
+// to start. One page for each practice (src/data/practices.ts; Training's since 2026-10-28, with its topics
+// and formats in the support and standards sections, and its own testimonial heading and way to start).
+// Styles: src/styles/practice.css.
 import Base from '../../layouts/Base.astro';
 import BackLink from '../../components/BackLink.astro';
 import NightBand from '../../components/NightBand.astro';
@@ -19,10 +20,8 @@ export function getStaticPaths() {
   return practices.map(p => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: Practice };
-const ext = { target: '_blank', rel: 'noopener' };
 // the contact page with this practice already chosen in its "What is it about?" (contact.js)
 const ask = href(`/contact/?about=${encodeURIComponent(p.name)}`);
-const wa = `${contact.whatsapp}&text=${encodeURIComponent(`Hello MeWriT, I would like to discuss ${p.name}.`)}`;
 const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`Enquiry: ${p.name}`)}`;
 ---
 <Base title={`${p.name} | ${site.name}`} description={p.line} foot="film" page="practice">
@@ -65,7 +64,7 @@ const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`Enquiry: ${p
           <h2 class="pr-h" id="pr-support">{p.support.title}</h2>
           <p class="pr-lede">{p.support.line}</p>
         </div>
-        <ul class="pr-support-list">{p.support.items.map(s => <li>{s}</li>)}</ul>
+        <ul class:list={['pr-support-list', { 'pr-many': p.support.items.length > 8 }]}>{p.support.items.map(s => <li>{s}</li>)}</ul>
       </section>
     )}
 
@@ -73,7 +72,7 @@ const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`Enquiry: ${p
       <section class="pr-sec" aria-labelledby="pr-std">
         <p class="pr-k">{p.standards.kicker}</p>
         <h2 class="pr-h" id="pr-std">{p.standards.title}</h2>
-        <div class:list={['pr-sets', { 'pr-one': p.standards.sets.length === 1 }]}>
+        <div class:list={['pr-sets', { 'pr-one': p.standards.sets.length === 1, 'pr-three': p.standards.sets.length === 3 }]}>
           {p.standards.sets.map(s => (
             <div class="pr-set">
               <h3>{s.label}</h3>
@@ -95,7 +94,7 @@ const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`Enquiry: ${p
     {p.quotes.length > 0 && (
       <section class="pr-sec" aria-labelledby="pr-voices">
         <p class="pr-k">In their words</p>
-        <h2 class="pr-h" id="pr-voices">What clients say</h2>
+        <h2 class="pr-h" id="pr-voices">{p.quotesTitle || 'What clients say'}</h2>
         <div class:list={['pr-quotes', `pr-q${Math.min(p.quotes.length, 3)}`]}>
           {p.quotes.map(q => (
             <figure class="pr-quote">
@@ -124,11 +123,10 @@ const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`Enquiry: ${p
     <div class="pr-close-in">
       <p class="pr-close-k">{p.name}</p>
       <h2 id="pr-close-t">Tell us what you need</h2>
-      <p class="pr-close-line">Write, call or message, and we will take it from there.</p>
+      <p class="pr-close-line">Write to us, and we will take it from there.</p>
       <div class="pr-close-row">
-        <a class="btn btn-primary" href={ask}>Discuss your project</a>
-        <a class="pr-q" href={wa} {...ext}><Icon name="whatsapp" size={19} /><span>WhatsApp</span></a>
-        <a class="pr-q" href={mail}><Icon name="mail" size={18} /><span>Email</span></a>
+        <a class="btn btn-primary" href={ask}>{p.cta || 'Discuss your project'}</a>
+        <a class="pr-q" href={mail}><Icon name="mail" size={18} /><span>{contact.email}</span></a>
       </div>
     </div>
   </section>

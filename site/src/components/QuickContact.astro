@@ -1,15 +1,13 @@
 ---
 // Always-to-hand contact: a bar at the foot of the screen on phones (shown once the hero's
-// buttons have scrolled away) and, on the archived drafts only, a WhatsApp button on larger
-// screens (the user had it taken off the live site, 2026-10-13: Base.astro passes float).
-import Icon from './Icon.astro';
+// buttons have scrolled away): our email address and the enquiry. (Email only: the phone number and
+// WhatsApp were taken off the site on the user's word, 2026-10-24, and with them the archived drafts'
+// floating WhatsApp button.)
 import { contact } from '../data/site';
 import { href } from '../lib/url';
-const { float = true, bar = true } = Astro.props;   // bar: off where the film's foot carries the contact (SiteFoot.astro)
+const { bar = true } = Astro.props;   // bar: off where the film's foot carries the contact (SiteFoot.astro)
 ---
 {bar && <nav class="action-bar" id="actionBar" aria-label="Quick contact">
-  <a href={contact.phoneHref}>Call</a>
-  <a href={contact.whatsapp}>WhatsApp</a>
+  <a href={`mailto:${contact.email}`}>Email</a>
   <a class="go" href={href('/#contact')}>Enquire</a>
 </nav>}
-{float && <a class="wa-float" href={contact.whatsapp} aria-label="Chat on WhatsApp"><Icon name="whatsapp" size={28} /></a>}

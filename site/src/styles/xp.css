@@ -275,6 +275,62 @@ a.xp-lead:focus-visible{outline:2px solid #F2A65A;outline-offset:4px}
 .xp-points .n{grid-row:1 / span 2;font:600 .74rem/1.7 var(--sans);letter-spacing:.08em;color:#F2A65A}
 .xp-points b{font:500 1.12rem/1.25 var(--serif);color:var(--xp-ink)}
 .xp-points .d{margin-top:4px;font-size:.9rem;line-height:1.5;color:var(--xp-soft)}
+/* why: her values, by name (the user, 2026-10-28), numbered, in two columns of three */
+.xp-values{margin-top:22px}
+.xp-values-k{margin:0 0 10px;font:600 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--xp-soft)}
+.xp-values ol{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0;padding:0}
+.xp-values li{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid var(--xp-line)}
+.xp-values .n{flex:none;font:600 .74rem/1 var(--sans);letter-spacing:.08em;color:#F2A65A}
+.xp-values b{font:500 clamp(1.02rem,.9rem + .3vw,1.22rem)/1.25 var(--serif);color:var(--xp-ink)}
+/* the opening (the user, 2026-10-28: Dr Hetal's purpose, vision and mission "front and center"): the title a
+   step smaller than a lone headline (and smaller still on a short screen), then the three statements, each
+   under its name. The one the picture shows stands in full ink, its name orange with a rule under it that
+   fills as its turn runs; the others are quieter. A name is a button: it brings its statement and its shape;
+   the round button under them pauses the turns, as under the testimonials (at the top right it sat on the
+   words: 2026-10-29) (experience.js, the hero) */
+.xp-scene[data-scene="open"] .xp-title{font-size:clamp(2.6rem,min(1rem + 4.6vw,10.5vh),6.4rem);margin-bottom:clamp(14px,2.4vh,24px)}
+.xp-pvm-list{list-style:none;display:grid;gap:clamp(8px,1.5vh,14px);margin:0;padding:0}
+.xp-pvm-list li{transition:opacity .6s ease}
+.xp-pvm-list li:not(.on){opacity:.52}
+.xp-pvm-k{display:inline-flex;align-items:center;gap:12px;min-height:30px;padding:0;border:0;background:none;font:600 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--xp-soft);cursor:pointer;transition:color .3s ease}
+.xp-pvm-list li.on .xp-pvm-k{color:#F2A65A}
+.xp-pvm-k i{position:relative;display:block;width:22px;height:2px;border-radius:2px;background:rgba(201,216,255,.26);overflow:hidden;transition:width .45s cubic-bezier(.2,.7,.2,1),background-color .45s}
+.xp-pvm-list li.on .xp-pvm-k i{width:44px;background:rgba(242,166,90,.28)}
+.xp-pvm-k b{position:absolute;inset:0;background:#F2A65A;transform:scaleX(0);transform-origin:left center}
+@media (hover:hover){.xp-pvm-list li:not(.on) .xp-pvm-k:hover{color:var(--xp-ink)}}
+.xp-pvm-k:focus-visible{outline:2px solid #F2A65A;outline-offset:4px}
+.xp-pvm-t{margin:2px 0 0;max-width:62ch;font-size:clamp(.9rem,min(.8rem + .26vw,2.05vh),1.05rem);line-height:1.5;color:var(--xp-ink)}
+.xp-pvm-pause{margin-top:clamp(10px,1.8vh,18px)}
+.xp-pvm.stopped .xp-qi-pause{display:none}
+.xp-pvm.stopped .xp-qi-play{display:block}
+/* a computer's screen of middling height (a laptop, a browser window not at full height): the opening a
+   step tighter, so all three statements and the pause clear the bar at the foot (2026-10-29: at 1280x720
+   the pause ran under it) */
+@media (min-width:760px) and (min-aspect-ratio:4/5) and (max-height:880px){
+  .xp-scene[data-scene="open"] .xp-title{font-size:clamp(2.4rem,min(1rem + 4.6vw,9.5vh),6.4rem);margin-bottom:clamp(10px,1.6vh,18px)}
+  .xp-pvm-list{gap:clamp(6px,1.1vh,10px)}
+  .xp-pvm-k{min-height:24px}
+  .xp-pvm-pause{margin-top:8px}
+}
+/* one statement at a time under the three names in a row: on phones, and on a computer whose screen is too
+   short for all three over the bar; the three stand in one place, so the words keep the height of the
+   longest */
+@media (max-width:759.98px),(max-aspect-ratio:4/5),(max-height:760px){
+  .xp-pvm-list{grid-template-columns:repeat(3,auto) minmax(0,1fr);column-gap:18px;row-gap:6px}
+  .xp-pvm-list li{display:contents}
+  .xp-pvm-k{grid-row:1;min-height:40px}
+  .xp-pvm-t{grid-row:2;grid-column:1 / -1;margin:0;font-size:.92rem;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+  .xp-pvm-list li.on .xp-pvm-t{opacity:1;visibility:visible;transition:opacity .6s ease .1s,visibility 0s}
+  .xp-pvm-pause{margin-top:10px}
+}
+/* phones: the opening's title, and the values, smaller */
+@media (max-width:759.98px),(max-aspect-ratio:4/5){
+  .xp-scene[data-scene="open"] .xp-title{font-size:clamp(2rem,1.2rem + 4.2vw,2.8rem);margin-bottom:12px}
+  .xp-values{margin-top:14px}
+  .xp-values ol{gap:0 18px}
+  .xp-values li{padding:9px 0;gap:9px}
+  .xp-values b{font-size:.98rem}
+}
 /* the clients' testimonials (voices; the user, 2026-10-21: eye-catching, not obnoxious): one at a time in
    the serif, an orange opening quote over it and who said it under it, after a short rule. The next fades
    in as the last fades out, all stacked in one place so the words keep one height (experience.js turns
@@ -352,8 +408,8 @@ a.xp-lead:focus-visible{outline:2px solid #F2A65A;outline-offset:4px}
   .xp-scene[data-layout="tiles"] .xp-tile{aspect-ratio:7 / 10;max-height:calc(100svh - var(--header-h) - var(--foot-gap,42px) - 64px - 230px)}
 }
 
-/* Know more: to the practice's own page; beside it, on the training, the Academy (an underlined link, so
-   Know more stays the one button) */
+/* Know more: to the practice's own page; beside it, to the contact page with the practice chosen (an
+   underlined link, so Know more stays the one button) */
 .xp-morerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:22px}
 .xp-morerow > .xp-more{margin-top:0}
 .xp-acad{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 .92rem/1 var(--sans);color:var(--xp-ink);text-decoration:underline;text-decoration-color:rgba(242,166,90,.8);text-decoration-thickness:1.5px;text-underline-offset:6px}
@@ -379,6 +435,8 @@ a.xp-lead:focus-visible{outline:2px solid #F2A65A;outline-offset:4px}
   .xp-scenes{padding-bottom:calc(var(--foot-gap,42px) + 92px)}
   .xp-railnav{bottom:calc(var(--foot-gap,42px) + 14px)}
   .xp-hint{bottom:calc(var(--foot-gap,42px) + 64px)}
+  /* (on the opening, under the helix: its statements run down to the hint's place at the centre) */
+  .xp-stage[data-scene="open"] .xp-hint{left:74%}
 }
 /* phones: every layout stands under its shape, but the practices' tiles (below); the figures and
    reasons tighter */
@@ -539,6 +597,11 @@ html:not(.js) .xp-title .c{opacity:1;filter:none;transform:none}
 html:not(.js) .xp-hud,html:not(.js) .xp-canvas{display:none}
 html:not(.js) .xp-q{grid-area:auto;opacity:1;visibility:visible;transform:none;margin-bottom:28px}
 html:not(.js) .xp-qnav{display:none}
+/* (the purpose, vision and mission all three, one under another, on a phone too; nothing to pause) */
+html:not(.js) .xp-pvm-pause{display:none}
+html:not(.js) .xp-pvm-list{grid-template-columns:minmax(0,1fr)}
+html:not(.js) .xp-pvm-list li{display:block;opacity:1}
+html:not(.js) .xp-pvm-t{opacity:1;visibility:visible}
 
 @media (prefers-reduced-motion:reduce){
   .xp-title .c{opacity:1;filter:none;transform:none;animation:none !important}

@@ -59,12 +59,12 @@ export const practices = {
       link: { label: 'Discuss a communication', href: href('/#contact') },
     },
     {
-      id: 'training', num: '04', name: 'Training', full: 'Structured workshops and the MeWriT Academy',
+      id: 'training', num: '04', name: 'Training', full: 'Structured workshops, talks and mentoring',
       lead: 'Hands-on workshops, basic to advanced, tailored to the audience. 3,000+ professionals trained since 2008.',
       items: trainingTopics,
       audience: 'Pharma and CRO teams, hospitals and institutes, residents, pharmacy and medical students',
       standards: ['Half-day and full-day', '2 to 3 day advanced'],
-      link: { label: 'Visit the Academy', href: contact.academy, external: true },
+      link: { label: 'About our training', href: href('/practices/training/') },
     },
     {
       id: 'ai', num: '05', name: 'AI/ML advisory', full: 'Domain expertise for AI and ML in medical writing',
@@ -132,14 +132,14 @@ export const where = {
 export const training = {
   eyebrow: 'Training',
   title: 'Learn to write it yourself',
-  lead: 'Classroom training with theory, live demonstrations and hands-on exercises, individually or in groups. Half-day and full-day sessions; two to three day advanced programmes. Topics are chosen with you; the common ones are listed here. Open workshops and courses run through the MeWriT Academy.',
+  lead: 'Classroom training with theory, live demonstrations and hands-on exercises, individually or in groups. Half-day and full-day sessions; two to three day advanced programmes. Topics are chosen with you; the common ones are listed here.',
   modules: [...trainingTopics, 'Guidelines and recommendations', 'Writing a narrative review of literature', 'Preparing a poster', 'Preparing a slide presentation'],
   // the workshops' client and institution lists wait for Dr Hetal's permission to name them, and are kept
   // out of the source until then (the repository is public): they are in its history before 2026-10-22,
   // to restore here, as { title, groups: [{ label, items }] }, once NAMES_APPROVED
   deliveredFor: null as null | { title: string; groups: { label: string; items: string[] }[] },
   ctas: [
-    { label: 'Visit the MeWriT Academy', href: contact.academy, external: true, style: 'primary' },
+    { label: 'About our training', href: href('/practices/training/'), style: 'primary' },
     { label: 'Ask about a workshop', href: href('/#contact'), style: 'outline' },
   ] as (PitchLink & { style: 'primary' | 'outline' })[],
 };

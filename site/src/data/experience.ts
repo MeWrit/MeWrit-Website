@@ -11,14 +11,15 @@ import { YEARS, YEARS_WORD_CAP } from './years';
 export type XpFigure = { value: string; label: string; href?: string };
 export type XpPoint = { title: string; text: string };
 export type XpQuote = { quote: string; by: string };
+export type XpStatement = { label: string; text: string };
 export type XpScene = {
-  id: string; kicker: string; title: string; text: string; docs?: string[]; hint?: string; cta?: boolean;
-  lead?: string; figures?: XpFigure[]; points?: XpPoint[]; hub?: boolean; more?: string; quotes?: XpQuote[]; academy?: boolean;
+  id: string; kicker: string; title: string; text?: string; docs?: string[]; hint?: string; cta?: boolean;
+  lead?: string; figures?: XpFigure[]; points?: XpPoint[]; values?: string[]; statements?: XpStatement[]; hub?: boolean; more?: string; quotes?: XpQuote[];
 };
 
-// the practices' slugs: each practice's place in the film (/#regulatory-writing ...: the menus and the
-// foot link there), and its own page's address (/practices/<slug>/: src/data/practices.ts; Training has
-// none, the MeWriT Academy being its home for now)
+// the practices' slugs: each practice's place in the film (/#regulatory-writing ...) and its own page's
+// address (/practices/<slug>/: src/data/practices.ts; Training's since 2026-10-28, when the MeWriT Academy
+// was set aside)
 export const practicePages = ['regulatory-writing', 'scientific-publications', 'medical-communications', 'training', 'ai-ml-advisory'];
 
 export const experience = {
@@ -26,8 +27,15 @@ export const experience = {
   description: 'MeWriT is a specialist medical writing and scientific communication consultancy: regulatory writing, scientific publications, medical communications, training and AI/ML advisory for the clinical research and healthcare sector.',
   scenes: [
     {
-      id: 'open', kicker: 'MeWriT · Medical writing', title: 'Written to withstand scrutiny',
-      text: 'A specialist medical writing and scientific communication consultancy for pharma, biotech, CROs, device makers and clinician-researchers: documents that regulators, journals and clinicians can act on.',
+      // Dr Hetal's purpose, vision and mission, word for word from the deck (July 2026, page 4; the purpose's
+      // "Writing Science Right" is the title, so its sentence starts with a capital here), taking their turn
+      // with the picture (the user, 2026-10-28: "front and center", in place of "Written to withstand scrutiny")
+      id: 'open', kicker: 'MeWriT · Writing, training, consulting', title: 'Writing Science Right',
+      statements: [
+        { label: 'Purpose', text: 'To support regulatory and clinical decision-making for key stakeholders across the clinical research and healthcare ecosystem, thereby contributing to improved patient outcomes.' },
+        { label: 'Vision', text: 'To be a recognized specialist medical writing and scientific communication partner for healthcare organizations, differentiated through scientific expertise, quality-driven delivery, capability development, and responsible innovation.' },
+        { label: 'Mission', text: 'To deliver fit-for-purpose clinical trial documents, scientific publications, and strategic communications for pharmaceutical sponsors and CROs, and systematically bridge the technical capability gap for industry and academia through structured training, mentorship and professional engagement.' },
+      ],
     },
     {
       id: 'who', kicker: 'Who we are', title: 'Scientists who write',
@@ -43,13 +51,11 @@ export const experience = {
       ],
     },
     {
+      // her values, the deck's six (July 2026, page 4), by name as the deck gives them (in the site's
+      // spelling), in place of the three reasons (the user, 2026-10-28)
       id: 'why', kicker: 'Why MeWriT', title: 'Chosen for scientific rigour',
       text: 'Trusted for operational excellence, from a single narrative to a full dossier.',
-      points: [
-        { title: 'Scientific rigour', text: 'Written by people who understand the science: study design, interpretation and compliance, not just the words.' },
-        { title: 'Guideline discipline', text: 'ICH E3 and E6 (R3), CTD, ICMJE and GPP: built to the standard each document is judged by.' },
-        { title: 'Fit for purpose', text: 'Tailored to the document, the audience and the deadline, with a fixed fee per project.' },
-      ],
+      values: ['Scientific rigour', 'Participant centricity', 'Quality and excellence', 'Integrity', 'Confidentiality', 'Trust and collaboration'],
     },
     {
       // why others chose MeWriT (the user, 2026-10-21: testimonials in the Why MeWriT section, "why they
@@ -109,10 +115,10 @@ export const experience = {
       more: 'medical-communications',
     },
     {
-      id: 'training', kicker: '04 · Training · MeWriT Academy', title: 'Learn to write it yourself',
-      text: 'Structured, hands-on workshops in medical writing and clinical research, basic to advanced, from half a day to three days, tailored to the audience: pharma and CRO teams, clinicians and residents, pharmacy and medical students. Open workshops and courses through the MeWriT Academy.',
+      id: 'training', kicker: '04 · Training', title: 'Learn to write it yourself',
+      text: 'Structured, hands-on workshops in medical writing and clinical research, basic to advanced, from half a day to three days, tailored to the audience: pharma and CRO teams, clinicians and residents, pharmacy and medical students. And one-on-one mentoring.',
       docs: ['Essentials of medical writing', 'Clinical study reports', 'Scientific publications', 'GCP for medical writers', 'CTD modules'],
-      more: 'training', academy: true,
+      more: 'training',
     },
     {
       id: 'ai', kicker: '05 · AI/ML advisory', title: 'Domain expertise, in the loop',

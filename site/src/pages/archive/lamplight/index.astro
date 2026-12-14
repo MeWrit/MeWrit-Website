@@ -31,7 +31,7 @@ const logo = href('/brand/logo-original.png');
 // the letterhead's links: the practices (the contents), the Academy (training), publications (the
 // record), about (the title page, for now) and contact (the last chapter)
 const links = [
-  { label: 'Practices', go: 'contents' }, { label: 'Academy', go: 'training' }, { label: 'Publications', go: 'on-the-record' },
+  { label: 'Practices', go: 'contents' }, { label: 'Training', go: 'training' }, { label: 'Publications', go: 'on-the-record' },
   { label: 'About', go: 'title-page' }, { label: 'Contact', go: 'correspondence' },
 ];
 ---
@@ -54,7 +54,7 @@ const links = [
           <a class="lp-lh-logo" href="#title-page" data-go="0"><img src={logo} alt="MeWriT, Writing Science Right" width="1112" height="230"></a>
           <span class="lh-run" aria-hidden="true">{words[0].name}</span>
           <nav class="lp-lh-nav" aria-label="Main">{links.map((l, i) => <a href={`#${l.go}`} data-go={chapterOf(l.go)} aria-current={i === 0 ? 'true' : undefined}>{l.label}</a>)}</nav>
-          <p class="lp-lh-contact"><a href={contact.phoneHref}>{contact.phoneDisplay}</a><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+          <p class="lp-lh-contact"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
           <a class="lp-lh-cta" href={href('/#contact')}>Start a project</a>
           <a class="lp-lh-menu" href="#contents" data-go={chapterOf('contents')}>Menu</a>
         </header>

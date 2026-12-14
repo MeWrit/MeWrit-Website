@@ -1,0 +1,36 @@
+/* ---------------- the pen: the pointer, and its line under selected words (src/scripts/pen.js) ----------------
+   The user, 2026-10-29: "a custom mouse pointer ..., have it be the pen from the logo or something that is
+   more visible in dark backgrounds and when we select something or text it draws a bright orange underline
+   under the selected text like we do in a real notebook with a real pen".
+   The pointer, with a mouse (a pointer that hovers and is fine; a touch screen has none and is left as it
+   is): the logo's own pen (public/brand/pen-cutout.png, as the logo's animations show it), its pixels
+   untouched, tilted to a pointer's slant and given a thin cream edge behind it, the light plate the logo's
+   rule allows on dark grounds, so that it shows on the night as on the cream. Its nib's point is the point
+   that clicks (3 29). Over a link or a button the same pen with a drop of orange ink at the nib; in a field
+   to type in, the usual text cursor. The images: src/assets/cursor/ (made by a script outside the site,
+   tools/scratch-2026-10-23/pen_cursor.js), each with its twin at twice the size for sharp screens; where a
+   browser does not read the pair, the single image (the first declaration) stands.
+   Selected words: a light wash of the orange, and the pen's line drawn under them (pen.js). */
+@media (hover:hover) and (pointer:fine){
+  html{cursor:url(../assets/cursor/pen-32.png) 3 29,auto;
+    cursor:-webkit-image-set(url(../assets/cursor/pen-32.png) 1x,url(../assets/cursor/pen-64.png) 2x) 3 29,auto;
+    cursor:image-set(url(../assets/cursor/pen-32.png) 1x,url(../assets/cursor/pen-64.png) 2x) 3 29,auto}
+  html :is(a[href],button,summary,label,select,[role="button"],[role="link"],[role="tab"],[role="menuitem"],[role="option"],
+    input:is([type="checkbox"],[type="radio"],[type="submit"],[type="button"],[type="reset"],[type="file"],[type="range"],[type="color"])){
+    cursor:url(../assets/cursor/pen-ink-32.png) 3 29,pointer;
+    cursor:-webkit-image-set(url(../assets/cursor/pen-ink-32.png) 1x,url(../assets/cursor/pen-ink-64.png) 2x) 3 29,pointer;
+    cursor:image-set(url(../assets/cursor/pen-ink-32.png) 1x,url(../assets/cursor/pen-ink-64.png) 2x) 3 29,pointer}
+  html :is(input:not([type]),input:is([type="text"],[type="email"],[type="tel"],[type="search"],[type="url"],[type="password"],[type="number"]),textarea,[contenteditable]:not([contenteditable="false"])){cursor:text}
+  /* (a button that cannot be pressed: the plain pen) */
+  html :is(button,input,select,textarea):disabled,html [aria-disabled="true"]{cursor:url(../assets/cursor/pen-32.png) 3 29,default;
+    cursor:-webkit-image-set(url(../assets/cursor/pen-32.png) 1x,url(../assets/cursor/pen-64.png) 2x) 3 29,default;
+    cursor:image-set(url(../assets/cursor/pen-32.png) 1x,url(../assets/cursor/pen-64.png) 2x) 3 29,default}
+}
+/* selected words: a light wash of the orange (the words keep their own colour), the pen's line under them */
+::selection{background:rgba(240,122,26,.24)}
+/* the pen's lines: one layer over the whole screen that takes no clicks; each line a little uneven, as a
+   hand's is, in a bright orange; on words that stand on the night, with a glow of its own */
+.pen-layer{position:fixed;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2147483000}
+.pen-layer path{fill:none;stroke:#F07A1A;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 1}
+.pen-layer .pen-glow{stroke:#F59A3C;filter:drop-shadow(0 0 3px rgba(242,140,40,.7))}
+@media print{.pen-layer{display:none}}

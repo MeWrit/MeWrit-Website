@@ -10,7 +10,7 @@
    for the loader and letting go never changes the window's width, which would resize the 3D) */
 html[data-page="house"]{--header-h:76px;--lp-x:clamp(20px,2.6vw,48px);--hs-ink:#13244F;--hs-soft:rgba(19,36,79,.8);--hs-dim:rgba(19,36,79,.56);--hs-pen:#B4500F;background:#F3EEE3;scrollbar-width:none}
 html[data-page="house"]::-webkit-scrollbar{display:none}
-html[data-page="house"] :is(.site-header,.menu-sheet,.dock,.cap-menu,.spine,.wa-float,.site-footer,.action-bar){display:none !important}
+html[data-page="house"] :is(.site-header,.menu-sheet,.dock,.cap-menu,.spine,.site-footer,.action-bar){display:none !important}
 html[data-page="house"] body{padding-bottom:0;isolation:isolate;background:#F3EEE3}
 html.hs-lock{overflow:hidden}
 

@@ -35,9 +35,7 @@ import { href } from '../lib/url';
     <span class="sheet-grip" aria-hidden="true"></span>
     <p class="sheet-title" id="sheetEnquireTitle">Get in touch</p>
     <div class="sheet-quick">
-      <a href={contact.phoneHref}><Icon name="phone" size={22} />Call</a>
-      <a href={contact.whatsapp}><Icon name="whatsapp" size={22} />WhatsApp</a>
-      <a href={`mailto:${contact.email}`}><Icon name="mail" size={22} />Email</a>
+      <a href={`mailto:${contact.email}`}><Icon name="mail" size={22} />{contact.email}</a>
     </div>
     <a class="btn btn-primary sheet-cta" href={href('/#contact')}>Tell us about your project</a>
     <button class="sheet-close" data-close>Close</button>

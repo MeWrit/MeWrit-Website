@@ -21,9 +21,7 @@ const out = (u: string) => u.startsWith('http') ? { target: '_blank', rel: 'noop
       <div class="foot-dk"><h4>Practices</h4><ul>{footerPractices.map(l => <li><a href={href(l.href)} {...out(l.href)}>{l.label}</a></li>)}</ul></div>
       <div class="foot-dk"><h4>Contact</h4>
         <ul>
-          <li><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
           <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-          <li><a href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
       </div>
       <div class="foot-dk"><h4>Office</h4><address>{office.map((l, i) => <>{i > 0 && <br />}{l}</>)}</address></div>

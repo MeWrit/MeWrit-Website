@@ -17,7 +17,7 @@ import { experience, practicePages } from '../data/experience';
 import { practices } from '../data/pitch';
 import { practiceSlugs } from '../data/practices';
 import { SCENES, CHAPTERS } from '../scripts/xp/scenes.js';
-import { site, contact } from '../data/site';
+import { site } from '../data/site';
 import { href } from '../lib/url';
 import portrait from '../assets/hetal-shah.png';
 import '../styles/xp.css';
@@ -60,7 +60,19 @@ const anchorOf = (s: { id: string; chapter: number }, i: number) =>
                   <Tag class="xp-title"><span class="sr-only">{w.title}</span><span aria-hidden="true">{letters(w.title).map((word, wi) => <>{wi > 0 && ' '}<span class="w">{word.map(l => <span class="c" style={`--d:${l.d}`}>{l.ch}</span>)}</span></>)}</span></Tag>
                 </div>
                 <div class="xp-col xp-col-b">
-                  <p class="xp-text">{w.text}</p>
+                  {w.text && <p class="xp-text">{w.text}</p>}
+                  {/* the opening: the purpose, vision and mission in turn with the picture (experience.js, the hero).
+                      On a computer all three, the one the picture shows in full; on a phone that one alone, under the
+                      three names. A name brings its statement and its shape; the button after them pauses the turns */}
+                  {w.statements && <div class="xp-pvm" role="region" aria-label="Our purpose, vision and mission">
+                    <ol class="xp-pvm-list" aria-live="off">
+                      {w.statements.map((st, j) => <li class={j ? undefined : 'on'}>
+                        <button class="xp-pvm-k" type="button" aria-pressed={j ? 'false' : 'true'}><span>{st.label}</span><i aria-hidden="true"><b></b></i></button>
+                        <p class="xp-pvm-t">{st.text}</p>
+                      </li>)}
+                    </ol>
+                    <button class="xp-qbtn xp-pvm-pause" type="button" aria-label="Pause the statements"><svg class="xp-qi-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.2" height="12" rx="1"/><rect x="13.8" y="6" width="3.2" height="12" rx="1"/></svg><svg class="xp-qi-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 6.2v11.6c0 .7.8 1.1 1.4.7l8.4-5.8c.5-.4.5-1.1 0-1.4L9.9 5.5c-.6-.4-1.4 0-1.4.7z"/></svg></button>
+                  </div>}
                   {w.lead && <a class="xp-lead" href={href('/hetal/')}><Image class="xp-face" src={portrait} alt="" width={96} height={96} /><span>{w.lead} <b aria-hidden="true">→</b></span></a>}
                   {w.figures && <ul class="xp-figs" aria-label="MeWriT in figures">{w.figures.map((f, j) => {
                     // the figure, and its count up (experience.js): the running count over an unseen copy; a
@@ -70,6 +82,8 @@ const anchorOf = (s: { id: string; chapter: number }, i: number) =>
                     return <li style={`--i:${j}`}>{f.href ? <a class="xp-flink" href={href(f.href)}>{inner}</a> : inner}</li>;
                   })}</ul>}
                   {w.points && <ol class="xp-points">{w.points.map((p, j) => <li><span class="n" aria-hidden="true">{pad(j)}</span><b>{p.title}</b><span class="d">{p.text}</span></li>)}</ol>}
+                  {/* why: her values, by name, two by three */}
+                  {w.values && <div class="xp-values"><p class="xp-values-k">Our values</p><ol>{w.values.map((v, j) => <li><span class="n" aria-hidden="true">{pad(j)}</span><b>{v}</b></li>)}</ol></div>}
                   {/* the testimonials, one at a time (experience.js turns them, and the page is signed again
                       as each comes in): stacked in one place, so the words keep one height; without scripts,
                       every one in turn */}
@@ -98,21 +112,18 @@ const anchorOf = (s: { id: string; chapter: number }, i: number) =>
                     </ol>
                   </>}
                   {/* a practice with a page of its own leads there (Know more: src/pages/practices/), and to the
-                      contact page with it already chosen; Training, whose home is the MeWriT Academy for now,
-                      plans a training */}
+                      contact page with it already chosen (a training planned, for Training) */}
                   {w.more && <div class="xp-morerow">
                     {practiceSlugs.includes(w.more)
                       ? <>
                         <a class="xp-more" href={href(`/practices/${w.more}/`)}>Know more<span class="sr-only">: {CHAPTERS[s.chapter]}</span> <b aria-hidden="true">{'→'}</b></a>
-                        <a class="xp-acad" href={href(`/contact/?about=${encodeURIComponent(CHAPTERS[s.chapter])}`)}>Discuss your project</a>
+                        <a class="xp-acad" href={href(`/contact/?about=${encodeURIComponent(CHAPTERS[s.chapter])}`)}>{w.more === 'training' ? 'Plan a training' : 'Discuss your project'}</a>
                       </>
-                      : <a class="xp-more" href={href(`/contact/?about=${encodeURIComponent(CHAPTERS[s.chapter])}`)}>{w.academy ? 'Plan a training' : 'Discuss your project'}<span class="sr-only">: {CHAPTERS[s.chapter]}</span> <b aria-hidden="true">{'→'}</b></a>}
-                    {/* (training: the Academy's open workshops and courses, from the practice itself) */}
-                    {w.academy && <a class="xp-acad" href={contact.academy} target="_blank" rel="noopener">MeWriT Academy <span aria-hidden="true">↗</span></a>}
+                      : <a class="xp-more" href={href(`/contact/?about=${encodeURIComponent(CHAPTERS[s.chapter])}`)}>Discuss your project<span class="sr-only">: {CHAPTERS[s.chapter]}</span> <b aria-hidden="true">{'→'}</b></a>}
                   </div>}
                   {w.cta && <div class="btn-row xp-cta">
                     <a class="btn btn-primary" href={href('/contact/')}>Start a project</a>
-                    <a class="btn xp-btn-ghost" href={contact.academy} target="_blank" rel="noopener">Book a training</a>
+                    <a class="btn xp-btn-ghost" href={href(`/contact/?about=${encodeURIComponent('Training')}`)}>Plan a training</a>
                   </div>}
                 </div>
               </article>

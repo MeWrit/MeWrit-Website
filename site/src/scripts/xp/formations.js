@@ -9,7 +9,7 @@
    folded in. Budgets are shares of N, so phones (fewer particles) get the same shapes, sparser.
    Each formation also names a few anchor points, where the experience pins its labels. */
 
-export const F = { DUST: 0, MOLECULE: 1, CROWD: 2, STREAMS: 3, PAPERS: 4, LANDSCAPE: 5, CURVES: 6, DOSSIER: 7, MANUSCRIPT: 8, GLOBE: 9, NETWORK: 10, PAGE: 11, CHOICE: 12 };
+export const F = { DUST: 0, MOLECULE: 1, CROWD: 2, STREAMS: 3, PAPERS: 4, LANDSCAPE: 5, CURVES: 6, DOSSIER: 7, MANUSCRIPT: 8, GLOBE: 9, NETWORK: 10, PAGE: 11, CHOICE: 12, HELIX: 13 };
 
 // a small seeded random generator: the same shapes on every load
 export function random(seed) {
@@ -654,6 +654,63 @@ function choice(N, R, dust, compact = false) {
   return f.done(anchors);
 }
 
+/* the opening (the user, 2026-10-28): Dr Hetal's purpose, vision and mission at the head of the home page,
+   and the picture to reflect them in place of the page that wrote itself. After literal pictures of the
+   statements' words were rejected (a heart, ripples, a compass, a bridge: "very ugly", "ugly too", "makes it
+   look like a construction company"), the user chose one object for all three: a double helix written in
+   light. It rises to the right across the screen and turns slowly about its long axis, as the molecule does
+   (scenes.js: spin, axis HELIX_AXIS). Each strand is three fine lines of words wound round it, one strand in
+   the logo's orange and one in ice; the rungs between them are its base pairs, each half in its strand's
+   colour with a hair of a gap where they meet. As the loading screen lifts the strands are written from the
+   lower end up and then the rungs light, one by one; as each statement comes in, the rungs light again in
+   turn (keys RUNGS; experience.js, the hero). Its ends fade into the dust. Unwritten it stays dark (ghost 0) */
+export const RUNGS = [.68, .97];
+export const HELIX_AXIS = [Math.cos(28 * RAD), Math.sin(28 * RAD), 0];
+function helix(N, R, dust) {
+  const f = former(N, dust), n = q => Math.max(1, Math.round(N * q));
+  const L = 11, RH = 1.25, PITCH = 4.4, GAP = 2.4;   // its length, radius, one turn's length along it, the angle between the strands
+  const [ax, ay] = HELIX_AXIS, nx = -ay, ny = ax;   // along it, and across it in the screen's plane
+  // a point s along the axis (from -L/2 to L/2), at angle t round it and r from it
+  const at = (s, t, r = RH) => { const c = Math.cos(t) * r, z = Math.sin(t) * r; return [ax * s + nx * c, ay * s + ny * c, z]; };
+  const ang = s => s / PITCH * TAU;
+  const fade = s => Math.max(.12, Math.min(1, (L / 2 - Math.abs(s)) / 1.5));
+  const up = s => (s + L / 2) / L;   // 0 at the lower end, 1 at the upper
+  // a strand: three fine lines of words wound round the helix, a hair apart along its axis; the words of
+  // random length along each line's own length
+  const strand = (t0, c0, c1, b0) => {
+    const len = L * Math.hypot(1, TAU * RH / PITCH);
+    for (const off of [-.1, 0, .1]) {
+      const ws = [];
+      for (let x = R() * .3; x < len - .15;) { const wl = Math.min(len - x, .22 + R() * .7); ws.push([x, wl]); x += wl + .14; }
+      const ink = ws.reduce((a, w) => a + w[1], 0), bright = off === 0 ? b0 : b0 * .7;
+      for (let q = 0, m = n(.0019 * ink); q < m; q++) {
+        let x = R() * ink, j = 0;
+        while (j < ws.length - 1 && x > ws[j][1]) { x -= ws[j][1]; j++; }
+        const s = -L / 2 + (ws[j][0] + Math.min(x, ws[j][1])) / len * L, p = at(s + off, ang(s) + t0, RH + (R() - .5) * .03);
+        f.put(p[0] + (R() - .5) * .02, p[1] + (R() - .5) * .02, p[2], mix3(c0, c1, R() * .35), bright * fade(s) * (.85 + R() * .3), .04 + .62 * up(s));
+      }
+    }
+  };
+  strand(0, PAL.orange, PAL.ember, 1.15);
+  strand(GAP, PAL.ice, PAL.white, 1);
+  // the rungs, the base pairs: every .42 along it, straight from one strand to the other through the axis
+  for (let s = -L / 2 + .35; s < L / 2 - .3; s += .42) {
+    const a = at(s, ang(s)), b = at(s, ang(s) + GAP), k = RUNGS[0] + (RUNGS[1] - RUNGS[0]) * up(s), fd = fade(s);
+    for (let q = 0, m = n(.0032); q < m; q++) {
+      const w = R();
+      if (Math.abs(w - .5) < .04) continue;
+      f.put(a[0] + (b[0] - a[0]) * w + (R() - .5) * .025, a[1] + (b[1] - a[1]) * w + (R() - .5) * .025, a[2] + (b[2] - a[2]) * w + (R() - .5) * .025,
+        w < .5 ? mix3(PAL.orange, PAL.ice, .45) : mix3(PAL.ice, PAL.steel, .3), .62 * fd, k);
+    }
+  }
+  // a faint haze about it
+  for (let q = 0, m = n(.035); q < m; q++) {
+    const s = (R() - .5) * L, p = at(s, R() * TAU, RH * (.3 + R() * 1.4));
+    f.put(p[0], p[1], p[2], mix3(PAL.deep, PAL.blue, R()), (.05 + R() * .07) * fade(s), .02 + .02 * R());
+  }
+  return { ...f.done({ low: at(-L / 2 + 1, ang(-L / 2 + 1)), high: at(L / 2 - 1, ang(L / 2 - 1)) }), ghost: 0 };
+}
+
 // all of them, in the order of F (a new one goes last, so the shapes before it keep their random draws).
 // compact: the phone layout of the practices' shapes (two rows). only: the shapes to build (F values; the
 // dust always), the rest left as dust: an inner page's night band shows one shape and need not build
@@ -663,7 +720,7 @@ export function buildFormations(N, seed = 1104, { compact = false, only = null }
   const R = random(seed), dust = makeDust(N, random(seed + 7)), sp = streamParams(N, random(seed + 3));
   const make = [() => former(N, dust).done(), () => molecule(N, R, dust), () => crowd(N, R, dust), () => streams(N, R, dust, sp), () => papers(N, R, dust),
     () => landscape(N, R, dust), () => curves(N, R, dust), () => dossier(N, R, dust), () => manuscript(N, R, dust), () => globe(N, R, dust), () => network(N, R, dust),
-    () => page(N, R, dust), () => choice(N, R, dust, compact)];
+    () => page(N, R, dust), () => choice(N, R, dust, compact), () => helix(N, R, dust)];
   const list = make.map((build, f) => (!only || f === F.DUST || only.includes(f) ? build() : former(N, dust).done()));
   list.forEach(fm => { fm.box = boxOf(fm); });
   return { list, stream: sp, pick: list[F.CHOICE].group || new Float32Array(N).fill(-1) };

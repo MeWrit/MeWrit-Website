@@ -6,10 +6,12 @@
 // internal templates, checklists, review stages, tools, team make-up or rates. Drawn from the MeWriT deck
 // (July 2026), the current site's service pages and testimonials ("MeWriT Website Text for Editing.docx",
 // pages 5 to 10, every item kept: the user, 2026-10-23) and Dr Hetal's CV (August 2026); the old site's
-// Research support is a section of Regulatory writing. Training has no page of its own: the MeWriT Academy
-// is its home until the LMS is settled. Testimonials are excerpts, word for word, attributed by role as on
-// the home page (an association and a university withheld until Dr Hetal approves naming them). Dr Hetal
-// to confirm the copy.
+// Research support is a section of Regulatory writing. Training has its page since 2026-10-28 (the user: the
+// Academy set aside; "an inner page for trainings" in three parts, academic and institutional talks and
+// trainings, corporate trainings, and one-on-one mentoring; from her documents and the current site, with
+// no institution or company named, as elsewhere outside Events and the Gallery). Testimonials are excerpts,
+// word for word, attributed by role as on the home page (an association, a university and a conference
+// withheld until Dr Hetal approves naming them). Dr Hetal to confirm the copy.
 
 export type PracticeItem = { name: string; text: string };
 export type PracticeGroup = { title: string; line: string; items: PracticeItem[] };
@@ -26,7 +28,9 @@ export type Practice = {
   standards?: { kicker: string; title: string; sets: { label: string; items: string[] }[] };
   team: { kicker: string; title: string; notes: PracticeNote[] };
   quotes: PracticeQuote[];
+  quotesTitle?: string;              // the testimonials' heading (What clients say)
   related: { label: string; note: string; href: string }[];
+  cta?: string;                      // the way to start, at the foot (Discuss your project)
 };
 
 // how MeWriT works with a client's team, where it is the same in every practice
@@ -296,6 +300,82 @@ export const practices: Practice[] = [
       { label: 'Publications', note: 'Papers whose authors acknowledge our writing support', href: '/publications/' },
       { label: 'Therapeutic areas', note: 'Where we have written, area by area', href: '/therapeutic-areas/' },
     ],
+  },
+  {
+    // her deck (July 2026, pages 3 and 9 to 11), her CV (August 2026: the workshop leader's statement on
+    // p. 2 and the talks and workshops in section 8.2) and the current site's Trainings page; the deck lists
+    // the topics, the formats and the "trained & mentored"; nothing in them describes a one-on-one mentoring
+    // service, so that part says only what they hold (her mentoring roles, and whom she guides), for Dr
+    // Hetal to fill in
+    slug: 'training', n: '04', name: 'Training', scene: 'training',
+    line: 'Workshops, talks and mentoring in medical writing and clinical research, for institutions, companies and individuals.',
+    intro: 'Since 2008 Dr Hetal Shah has trained more than 3,000 people, from clinicians and pharma and CRO teams to medical and pharmacy students, in India and abroad. Every workshop is shaped to the people in the room, built on theory, live demonstrations and hands-on exercises, from the basics to advanced work on a single document type, in person or online.',
+    who: ['Universities and colleges', 'Hospitals and clinicians', 'Professional societies and conferences', 'Pharma, device and CRO teams', 'Medical communications teams', 'Students and early-career writers'],
+    write: {
+      kicker: 'What we offer', title: 'Three ways to learn with us',
+      groups: [
+        {
+          title: 'Academic and institutional talks and trainings', line: 'Talks, lectures and workshops for universities, colleges, hospitals, professional societies and their conferences.',
+          items: [
+            { name: 'Workshops for students and faculty', text: 'The essentials of medical writing and scientific publications, clinical research and good clinical practice, for pharmacy, medical and life-science students, research scholars and faculty.' },
+            { name: 'Training for clinicians', text: 'Workshops closed to one group of clinicians or residents, in a hospital or online: writing a research paper, a review or a case report, and presenting patient data.' },
+            { name: 'Talks, keynotes and panels', text: 'Invited talks, keynotes, panels and session chairs at national and international conferences, from authoring clinical study reports to AI in medical writing and careers in the field.' },
+            { name: 'With professional societies', text: 'National workshops and conference programmes with ISCR and DIA India, including co-chairing the scientific programme of DIA’s 2026 Medical Writing and Scientific Communication Conference.' },
+          ],
+        },
+        {
+          title: 'Corporate trainings', line: 'In-house programmes for pharma, biotech, device, CRO and medical communications teams, shaped to the team in the room.',
+          items: [
+            { name: 'In-house programmes', text: 'One-day and two-day programmes for a single team, on its premises or online: clinical study reports, scientific publication writing, scientific writing style and the essentials of medical writing.' },
+            { name: 'Advanced modules', text: 'Two to three days on one kind of document, such as protocols, clinical study reports or CTD modules, for experienced writers.' },
+            { name: 'For teams who do not write', text: 'Medical writing for clinical project managers and other teams who work with writers rather than writing themselves.' },
+            { name: 'Open workshops', text: 'Workshops open to all, in Ahmedabad and online: clinical study reports, scientific publications, and GCP for medical writers. The next one is on the Events page.' },
+          ],
+        },
+        {
+          title: 'One-on-one mentoring', line: 'Guidance for one writer at a time, from a first step into medical writing to a career built on it.',
+          items: [
+            { name: 'Starting out', text: 'For students and early-career professionals with a zeal for writing: what medical writing covers, the documents a career is built on, and where to begin.' },
+            { name: 'Growing as a writer', text: 'For writers already at work: reading, interpreting and writing, reviewing your own drafts, and moving between publication and regulatory writing.' },
+            { name: 'Mentoring programmes', text: 'Dr Hetal Shah mentors medical writers worldwide through DIA’s Global Mentorship Program, and is a registered mentor on NITI Aayog’s Women Entrepreneurship Platform.' },
+          ],
+        },
+      ],
+    },
+    support: {
+      kicker: 'Topics', title: 'The topics most asked for',
+      line: 'Every programme is chosen with you; these are the common ones, and other topics and single document types are available on request.',
+      items: ['Fundamentals of medical and scientific writing', 'Scientific writing style', 'Literature search and referencing', 'Guidelines, recommendations and reporting standards', 'Clinical study protocols', 'Informed consent documents', 'Investigator’s brochures', 'Clinical study reports', 'CTD modules', 'Patient safety narratives', 'GCP for medical writers', 'Publication writing and publication ethics', 'Original research manuscripts', 'Narrative literature reviews', 'Case reports and case series', 'Abstracts, posters and presentations', 'Presenting patient data, for clinicians', 'Project management for medical writers'],
+    },
+    standards: {
+      kicker: 'Formats', title: 'How long, where, and at what level',
+      sets: [
+        { label: 'Length', items: ['Half-day', 'Full-day', 'Two to three days, advanced'] },
+        { label: 'Where', items: ['On your premises', 'Open workshops in Ahmedabad', 'Online'] },
+        { label: 'Level', items: ['Basic', 'Advanced'] },
+      ],
+    },
+    team: {
+      kicker: 'Working with you', title: 'How a training runs',
+      notes: [
+        { title: 'Shaped to the audience', text: 'Topics, depth and length are chosen with you, for the people attending and what they need to write.' },
+        { title: 'Hands-on', text: 'Theory, live demonstrations and exercises, worked individually and in groups.' },
+        { title: 'Basic to advanced', text: 'The fundamentals for new writers, and advanced modules on a single document type for experienced ones.' },
+        { title: 'In person or online', text: 'On your premises, in open workshops in Ahmedabad, or online, for groups in India and abroad.' },
+        { title: 'Led by a practising writer', text: 'Led by Dr Hetal Shah, in medical writing and clinical research since 2003 and training since 2008.' },
+      ],
+    },
+    // (on the current site's home page; the conference it names is left out, as other names are)
+    quotes: [
+      { quote: 'It is rare to find a speaker who connects with the entire audience but Dr Hetal Shah did exactly this! … She provided a burst of fresh air and re-energized our conference attendees!', by: 'Business development executive, CRO, Hyderabad' },
+    ],
+    quotesTitle: 'What an organiser said',
+    related: [
+      { label: 'Events', note: 'Every workshop, talk and panel since 2008, and the next one', href: '/events/' },
+      { label: 'Gallery', note: 'Photos from the workshops and conferences', href: '/gallery/' },
+      { label: 'Dr Hetal Shah', note: 'Her talks, roles and recognition', href: '/hetal/' },
+    ],
+    cta: 'Plan a training',
   },
   {
     slug: 'ai-ml-advisory', n: '05', name: 'AI/ML advisory', scene: 'ai',
